@@ -1,5 +1,5 @@
 import prisma from '@/lib/prisma'
-import { getStoreSettings } from '@/lib/settings'
+import { getStoreSettingsFresh } from '@/lib/settings'
 import { validatePincode } from '@/lib/utils'
 import { ShiprocketService } from './shiprocket.service'
 import type { Coupon } from '@prisma/client'
@@ -130,7 +130,7 @@ export async function quoteOrder(input: {
     freeShipping   = coupon.type === 'FREE_SHIPPING'
   }
 
-  const settings = await getStoreSettings()
+  const settings = await getStoreSettingsFresh()
   let shippingAmount = 0
   if (!freeShipping && subtotal < settings.freeShippingThreshold) {
     shippingAmount = settings.shippingFee

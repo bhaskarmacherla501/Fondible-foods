@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateStorefront } from '@/lib/cache'
 import { auth } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { z } from 'zod'
@@ -39,6 +40,7 @@ export async function PATCH(req: NextRequest) {
     const data = updateSchema.parse(await req.json())
     const existing = await getOrCreateSettings()
     const settings = await prisma.seoSetting.update({ where: { id: existing.id }, data })
+    revalidateStorefront()
     return NextResponse.json({ success: true, data: settings })
   } catch (err) {
     if (err instanceof z.ZodError)

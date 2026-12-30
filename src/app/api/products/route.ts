@@ -1,5 +1,6 @@
 // src/app/api/products/route.ts
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateStorefront } from '@/lib/cache'
 import { ProductService } from '@/services/product.service'
 import { auth } from '@/lib/auth'
 
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
     const body    = await req.json()
     const product = await ProductService.create(body)
+    revalidateStorefront()
     return NextResponse.json({ success: true, data: product }, { status: 201 })
   } catch (err) {
     console.error(err)

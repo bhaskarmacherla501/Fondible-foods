@@ -8,6 +8,13 @@ import { ProductActions } from '@/components/shop/ProductActions'
 import { ProductCard } from '@/components/shop/ProductCard'
 import { formatDate } from '@/lib/utils'
 import { SITE_URL } from '@/lib/site'
+import { storefrontCache } from '@/lib/cache'
+
+const getProduct = storefrontCache((slug: string) => ProductService.getBySlug(slug), 'product-by-slug')
+const getRelated = storefrontCache(
+  (id: string, categoryId: string) => ProductService.getRelated(id, categoryId, 4),
+  'product-related',
+)
 
 interface NutritionFacts {
   servingSize: string
@@ -22,7 +29,7 @@ interface NutritionFacts {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const product = await ProductService.getBySlug(slug)
+  const product = await getProduct(slug)
   if (!product) return {}
 
   return {
@@ -39,10 +46,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const product = await ProductService.getBySlug(slug)
+  const product = await getProduct(slug)
   if (!product) notFound()
 
-  const related = await ProductService.getRelated(product.id, product.categoryId, 4)
+  const related = await getRelated(product.id, product.categoryId)
   const nutrition = product.nutritionFacts as NutritionFacts | null
 
   // Google product rich results: price, stock and rating in search listings.

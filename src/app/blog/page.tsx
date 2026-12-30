@@ -3,6 +3,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import prisma from '@/lib/prisma'
 import { formatDate } from '@/lib/utils'
+import { storefrontCache } from '@/lib/cache'
+
+const getBlogs = storefrontCache(
+  () => prisma.blog.findMany({ where: { isPublished: true }, orderBy: { publishedAt: 'desc' } }),
+  'blog-list',
+)
 
 export const metadata: Metadata = {
   title:       'Blog — Clean Eating, Real Talk',
@@ -11,10 +17,7 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogListingPage() {
-  const blogs = await prisma.blog.findMany({
-    where:   { isPublished: true },
-    orderBy: { publishedAt: 'desc' },
-  })
+  const blogs = await getBlogs()
 
   return (
     <div className="page-container py-16">
