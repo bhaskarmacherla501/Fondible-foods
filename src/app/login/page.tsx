@@ -108,6 +108,9 @@ function LoginForm() {
                 onChange={e => setEmail(e.target.value)} className="input-base" />
               <input type="password" required placeholder="Password" value={password}
                 onChange={e => setPassword(e.target.value)} className="input-base" />
+              <div className="text-right -mt-2">
+                <Link href="/forgot-password" className="text-xs text-brown/60 hover:text-gold">Forgot password?</Link>
+              </div>
               <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />} Sign In
               </button>

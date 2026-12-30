@@ -1,6 +1,6 @@
 # 🍪 Fondible Platform
 
-**Production-grade Next.js 14 commerce platform for Fondible — India's premium millet & jaggery cookie brand.**
+**Production-grade Next.js 14 commerce platform for Fondible — premium whole wheat, real butter & jaggery cookies.**
 
 ---
 
@@ -145,8 +145,7 @@ fondible-platform/
 | Shop All | `/shop` |
 | Product Detail | `/shop/[slug]` |
 | About Brand | `/about` |
-| Why Millets | `/why-millets` |
-| Ingredients | `/ingredients` |
+| Our Ingredients | `/our-ingredients` (`/ingredients` redirects here) |
 | Blog | `/blog` |
 | Blog Post | `/blog/[slug]` |
 | Contact | `/contact` |

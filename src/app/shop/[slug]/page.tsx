@@ -62,6 +62,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image:       product.images.map(absolute),
     sku:         product.variants[0]?.sku,
     brand:       { '@type': 'Brand', name: 'Fondible' },
+    ...(product.variants[0]?.weight ? {
+      weight: { '@type': 'QuantitativeValue', value: product.variants[0].weight, unitCode: 'GRM' },
+    } : {}),
     url:         `${SITE_URL}/shop/${product.slug}`,
     offers: product.variants.map(v => ({
       '@type':        'Offer',

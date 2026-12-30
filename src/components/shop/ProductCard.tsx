@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ShoppingBag, Star } from 'lucide-react'
 import { useCartStore } from '@/store/cart.store'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice, packLabel } from '@/lib/utils'
 
 interface ProductCardData {
   id: string
@@ -15,7 +15,7 @@ interface ProductCardData {
   isNew: boolean
   averageRating: number
   reviewCount: number
-  variants: { id: string; name: string; price: number; stock: number }[]
+  variants: { id: string; name: string; price: number; stock: number; weight?: number | null }[]
 }
 
 export function ProductCard({ product }: { product: ProductCardData }) {
@@ -42,8 +42,11 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           {product.averageRating.toFixed(1)} ({product.reviewCount})
         </div>
         <div className="flex items-center justify-between">
-          <span className="font-display text-xl font-semibold text-brown">
-            {variant ? formatPrice(variant.price) : '—'}
+          <span>
+            <span className="block font-display text-xl font-semibold text-brown">
+              {variant ? formatPrice(variant.price) : '—'}
+            </span>
+            {variant && <span className="block text-2xs text-brown/50">{packLabel(variant)}</span>}
           </span>
           {variant && (
             <button

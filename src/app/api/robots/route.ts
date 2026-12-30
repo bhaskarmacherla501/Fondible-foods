@@ -11,6 +11,8 @@ export function GET() {
     'Disallow: /checkout',
     'Disallow: /login',
     'Disallow: /signup',
+    'Disallow: /forgot-password',
+    'Disallow: /reset-password',
     'Disallow: /api/',
     '',
     `Sitemap: ${SITE_URL}/sitemap.xml`,

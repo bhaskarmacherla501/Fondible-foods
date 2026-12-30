@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { X, Plus, Minus, ShoppingBag, Trash2, Tag, Lock } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCartStore } from '@/store/cart.store'
-import { formatPrice, buildWASupportMessage } from '@/lib/utils'
+import { formatPrice, buildWASupportMessage, packLabel } from '@/lib/utils'
 import { cn } from '@/lib/utils'
 
 export function CartDrawer() {
@@ -94,7 +94,7 @@ export function CartDrawer() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-brown truncate">{item.name}</p>
-                        <p className="text-xs text-brown/60 mb-2">{item.variantName}</p>
+                        <p className="text-xs text-brown/60 mb-2">{packLabel({ name: item.variantName })}</p>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 bg-white rounded-xl border border-cream-dark">
                             <button onClick={() => updateQty(item.productId, item.variantId, item.quantity - 1)}

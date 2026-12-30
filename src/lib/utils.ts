@@ -128,3 +128,16 @@ export const ORDER_STATUS_COLORS: Record<string, string> = {
   CANCELLED:        'bg-red-100 text-red-800',
   REFUNDED:         'bg-gray-100 text-gray-800',
 }
+
+// ─── Pack size ────────────────────────────────────────────────
+// Approximate cookie count per pack weight (grams). Add a line here if a new
+// pack size is introduced; unknown sizes show the weight only.
+export const COOKIES_PER_PACK: Record<number, number> = { 230: 12 }
+
+/** "230 g pack · approx. 12 cookies", from the variant's weight or its name ("230g Pack"). */
+export function packLabel(variant: { name: string; weight?: number | null }): string {
+  const grams = variant.weight ?? Number(variant.name.match(/(\d+)\s*g\b/i)?.[1] ?? NaN)
+  if (!Number.isFinite(grams) || grams <= 0) return variant.name
+  const count = COOKIES_PER_PACK[grams]
+  return count ? `${grams} g pack · approx. ${count} cookies` : `${grams} g pack`
+}
