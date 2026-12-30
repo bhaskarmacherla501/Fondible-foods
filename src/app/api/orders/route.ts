@@ -1,44 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { OrderService } from '@/services/order.service'
+import { PricingError } from '@/services/pricing.service'
 import { auth } from '@/lib/auth'
 import { z } from 'zod'
 
+// Only what the customer wants to buy is accepted. Any price, discount,
+// shipping, tax or total sent by the browser is ignored (zod strips unknown
+// keys) and recomputed on the server.
 const createOrderSchema = z.object({
-  addressId:      z.string().min(1),
-  items:          z.array(z.object({
-    productId:   z.string(),
-    variantId:   z.string(),
-    name:        z.string(),
-    variantName: z.string(),
-    price:       z.number().positive(),
-    image:       z.string().optional(),
-    quantity:    z.number().int().positive(),
-    stock:       z.number(),
-  })).min(1),
-  paymentMethod:  z.enum(['RAZORPAY','UPI','CARD','WALLET','COD']),
-  couponCode:     z.string().optional(),
-  subtotal:       z.number().positive(),
-  discountAmount: z.number().min(0),
-  shippingAmount: z.number().min(0),
-  taxAmount:      z.number().min(0),
-  total:          z.number().positive(),
-  notes:          z.string().optional(),
+  addressId:     z.string().min(1),
+  items:         z.array(z.object({
+    variantId: z.string().min(1),
+    quantity:  z.number().int().positive().max(50),
+  })).min(1).max(30),
+  paymentMethod: z.enum(['RAZORPAY', 'COD']),
+  couponCode:    z.string().trim().max(40).optional(),
+  notes:         z.string().max(500).optional(),
 })
 
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()
     if (!session?.user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-    const body    = await req.json()
-    const data    = createOrderSchema.parse(body)
-    const items   = data.items.map(item => ({ ...item, image: item.image ?? '' }))
-    const order   = await OrderService.create({ ...data, items, userId: session.user.id })
+    const data  = createOrderSchema.parse(await req.json())
+    const order = await OrderService.create({ ...data, userId: session.user.id })
     return NextResponse.json({ success: true, data: order }, { status: 201 })
   } catch (err) {
     if (err instanceof z.ZodError)
       return NextResponse.json({ success: false, error: err.errors[0].message }, { status: 422 })
+    if (err instanceof PricingError)
+      return NextResponse.json({ success: false, error: err.message }, { status: 422 })
     console.error(err)
-    return NextResponse.json({ success: false, error: (err as Error).message ?? 'Failed to create order' }, { status: 500 })
+    return NextResponse.json({ success: false, error: 'Failed to create order' }, { status: 500 })
   }
 }
 

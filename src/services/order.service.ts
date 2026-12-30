@@ -1,55 +1,87 @@
 import prisma from '@/lib/prisma'
 import { generateOrderNumber, getPaginationMeta } from '@/lib/utils'
 import { NotificationService } from './notification.service'
-import { ProductService } from './product.service'
 import { ShiprocketService } from './shiprocket.service'
-import type { CartItem, OrderStatus, PaymentMethod, PaginationParams } from '@/types'
+import { quoteOrder, PricingError, type QuoteItemInput } from './pricing.service'
+import type { Prisma } from '@prisma/client'
+import type { OrderStatus, PaymentMethod, PaginationParams } from '@/types'
 
 export class OrderService {
+  /**
+   * Creates an order. Prices, discount, shipping, tax and total all come from
+   * quoteOrder (database values); the client only says what it wants to buy.
+   */
   static async create(data: {
-    userId: string
-    addressId: string
-    items: CartItem[]
+    userId:        string
+    addressId:     string
+    items:         QuoteItemInput[]
     paymentMethod: PaymentMethod
-    couponCode?: string
-    subtotal: number
-    discountAmount: number
-    shippingAmount: number
-    taxAmount: number
-    total: number
-    notes?: string
+    couponCode?:   string
+    notes?:        string
   }) {
-    // Verify all stock before creating
-    for (const item of data.items) {
-      await ProductService.checkVariantStock(item.variantId, item.quantity)
-    }
+    const address = await prisma.address.findFirst({
+      where: { id: data.addressId, userId: data.userId },
+    })
+    if (!address) throw new PricingError('Please choose a valid delivery address')
+
+    const quote = await quoteOrder({
+      userId:     data.userId,
+      items:      data.items,
+      couponCode: data.couponCode,
+      pincode:    address.pincode,
+      cod:        data.paymentMethod === 'COD',
+    })
 
     const orderNumber = generateOrderNumber()
 
     const order = await prisma.$transaction(async (tx) => {
+      // Take stock atomically: the update only matches while enough is left,
+      // so two buyers can't both get the last pack.
+      for (const item of quote.items) {
+        const taken = await tx.productVariant.updateMany({
+          where: { id: item.variantId, stock: { gte: item.quantity } },
+          data:  { stock: { decrement: item.quantity } },
+        })
+        if (taken.count === 0)
+          throw new PricingError(`${item.name} (${item.variantName}) just sold out — please update your cart`)
+      }
+
+      // Claim a coupon use atomically against its global limit.
+      if (quote.couponId) {
+        const coupon = await tx.coupon.findUniqueOrThrow({ where: { id: quote.couponId } })
+        const claimed = await tx.coupon.updateMany({
+          where: {
+            id: coupon.id,
+            ...(coupon.usageLimit != null ? { usageCount: { lt: coupon.usageLimit } } : {}),
+          },
+          data: { usageCount: { increment: 1 } },
+        })
+        if (claimed.count === 0) throw new PricingError('Coupon usage limit reached')
+      }
+
       const created = await tx.order.create({
         data: {
           orderNumber,
-          userId:        data.userId,
-          addressId:     data.addressId,
-          paymentMethod: data.paymentMethod,
-          subtotal:      data.subtotal,
-          discountAmount: data.discountAmount,
-          couponCode:    data.couponCode,
-          shippingAmount: data.shippingAmount,
-          taxAmount:     data.taxAmount,
-          total:         data.total,
-          notes:         data.notes,
+          userId:         data.userId,
+          addressId:      address.id,
+          paymentMethod:  data.paymentMethod,
+          subtotal:       quote.subtotal,
+          discountAmount: quote.discountAmount,
+          couponCode:     quote.couponCode,
+          shippingAmount: quote.shippingAmount,
+          taxAmount:      quote.taxAmount,
+          total:          quote.total,
+          notes:          data.notes,
           expectedDelivery: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
           items: {
-            create: data.items.map(item => ({
+            create: quote.items.map(item => ({
               productId: item.productId,
               variantId: item.variantId,
               name:      `${item.name} — ${item.variantName}`,
               image:     item.image,
               price:     item.price,
               quantity:  item.quantity,
-              total:     item.price * item.quantity,
+              total:     item.total,
             })),
           },
           timeline: {
@@ -59,12 +91,7 @@ export class OrderService {
         include: { items: true, address: true, timeline: true },
       })
 
-      // Decrement stock
-      for (const item of data.items) {
-        await tx.productVariant.update({
-          where: { id: item.variantId },
-          data:  { stock: { decrement: item.quantity } },
-        })
+      for (const item of quote.items) {
         await tx.inventory.create({
           data: {
             variantId: item.variantId,
@@ -76,43 +103,79 @@ export class OrderService {
         })
       }
 
-      // Mark coupon used
-      if (data.couponCode) {
-        const coupon = await tx.coupon.findUnique({ where: { code: data.couponCode } })
-        if (coupon) {
-          await tx.coupon.update({
-            where: { id: coupon.id },
-            data:  { usageCount: { increment: 1 } },
-          })
-          await tx.couponUsage.create({
-            data: { couponId: coupon.id, userId: data.userId, orderId: created.id },
-          })
-        }
+      if (quote.couponId) {
+        await tx.couponUsage.create({
+          data: { couponId: quote.couponId, userId: data.userId, orderId: created.id },
+        })
       }
 
-      // Add reward points (1 point per ₹10)
-      const points = Math.floor(data.total / 10)
-      if (points > 0) {
-        await tx.user.update({
-          where: { id: data.userId },
-          data:  { rewardPoints: { increment: points } },
-        })
-        await tx.rewardHistory.create({
-          data: { userId: data.userId, points, type: 'earned', reason: 'order', reference: created.id },
-        })
-      }
+      // Reward points are no longer given here: an order that is never paid
+      // must not earn points. See awardRewardPoints().
 
       return created
     })
 
-    // Send notifications (non-blocking)
     NotificationService.orderPlaced(data.userId, order.orderNumber, order.total).catch(console.error)
 
     return order
   }
 
+  /**
+   * Marks a Razorpay order as paid. Safe to call more than once (browser
+   * callback and webhook both call it): only the first call changes anything.
+   * Returns false if the payment was already recorded.
+   */
+  static async markPaid(orderId: string, razorpayPaymentId: string, razorpaySignature?: string) {
+    const changed = await prisma.$transaction(async (tx) => {
+      const res = await tx.payment.updateMany({
+        where: { orderId, status: { not: 'PAID' } },
+        data: {
+          razorpayPaymentId,
+          ...(razorpaySignature ? { razorpaySignature } : {}),
+          status: 'PAID',
+          paidAt: new Date(),
+        },
+      })
+      if (res.count === 0) return false
+
+      const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } })
+      await tx.order.update({
+        where: { id: orderId },
+        data: {
+          paymentStatus: 'PAID',
+          ...(order.status === 'PLACED' ? { status: 'CONFIRMED' } : {}),
+        },
+      })
+      await tx.orderTimeline.create({
+        data: { orderId, status: order.status === 'PLACED' ? 'CONFIRMED' : order.status, note: 'Payment received successfully' },
+      })
+      await OrderService.awardRewardPoints(tx, orderId)
+      return true
+    })
+    return changed
+  }
+
+  /** 1 point per ₹10 of the order total, given once per order. */
+  static async awardRewardPoints(tx: Prisma.TransactionClient, orderId: string) {
+    const already = await tx.rewardHistory.findFirst({
+      where: { reference: orderId, type: 'earned', reason: 'order' },
+    })
+    if (already) return
+    const order  = await tx.order.findUniqueOrThrow({ where: { id: orderId } })
+    const points = Math.floor(order.total / 10)
+    if (points <= 0) return
+    await tx.user.update({
+      where: { id: order.userId },
+      data:  { rewardPoints: { increment: points } },
+    })
+    await tx.rewardHistory.create({
+      data: { userId: order.userId, points, type: 'earned', reason: 'order', reference: orderId },
+    })
+  }
+
   static async updateStatus(orderId: string, status: OrderStatus, note?: string) {
     const order = await prisma.$transaction(async (tx) => {
+      const before = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { items: true } })
       const updated = await tx.order.update({
         where: { id: orderId },
         data:  { status, ...(status === 'DELIVERED' ? { deliveredAt: new Date() } : {}) },
@@ -121,6 +184,25 @@ export class OrderService {
       await tx.orderTimeline.create({
         data: { orderId, status, note },
       })
+
+      // Put stock back the first time an order is cancelled.
+      if (status === 'CANCELLED' && before.status !== 'CANCELLED') {
+        for (const item of before.items) {
+          await tx.productVariant.update({
+            where: { id: item.variantId },
+            data:  { stock: { increment: item.quantity } },
+          })
+          await tx.inventory.create({
+            data: { variantId: item.variantId, quantity: item.quantity, type: 'in', reason: 'cancelled', reference: orderId },
+          })
+        }
+      }
+
+      // Cash-on-delivery orders earn points once delivered (i.e. paid).
+      if (status === 'DELIVERED' && before.paymentMethod === 'COD') {
+        await OrderService.awardRewardPoints(tx, orderId)
+      }
+
       return updated
     })
 

@@ -115,20 +115,21 @@ export function CheckoutClient({ addresses, razorpayKeyId }: { addresses: Addres
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         addressId,
-        items: items.map(i => ({
-          productId: i.productId, variantId: i.variantId, name: i.name,
-          variantName: i.variantName, price: i.price, image: i.image,
-          quantity: i.quantity, stock: i.stock,
-        })),
+        // Prices and totals are computed on the server; only send what to buy.
+        items: items.map(i => ({ variantId: i.variantId, quantity: i.quantity })),
         paymentMethod,
         couponCode,
-        subtotal, discountAmount, taxAmount,
-        shippingAmount: effectiveShipping,
-        total:          effectiveTotal,
       }),
     })
     const data = await res.json()
-    if (!data.success) { toast.error(data.error ?? 'Failed to place order'); return null }
+    if (!data.success) {
+      if (couponCode && /coupon/i.test(data.error ?? '')) removeCoupon()
+      toast.error(data.error ?? 'Failed to place order')
+      return null
+    }
+    if (Math.abs(data.data.total - effectiveTotal) >= 1) {
+      toast(`Your order total was updated to ${formatPrice(data.data.total)} based on current prices.`)
+    }
     return data.data as { id: string; orderNumber: string; total: number }
   }
 

@@ -4,6 +4,7 @@ import GoogleProvider from 'next-auth/providers/google'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import prisma from '@/lib/prisma'
+import { isLockedOut, recordFailure, clearFailures } from '@/lib/login-attempts'
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
@@ -26,15 +27,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null
-        const user = await prisma.user.findUnique({
-          where: { email: (credentials.email as string).trim().toLowerCase() },
-        })
-        if (!user || !user.passwordHash) return null
-        const valid = await bcrypt.compare(
+        const email = (credentials.email as string).trim().toLowerCase()
+        if (await isLockedOut('password_fail', email)) return null
+        const user = await prisma.user.findUnique({ where: { email } })
+        const valid = !!user?.passwordHash && await bcrypt.compare(
           credentials.password as string,
           user.passwordHash
         )
-        if (!valid) return null
+        if (!user || !valid) {
+          await recordFailure('password_fail', email)
+          return null
+        }
+        await clearFailures('password_fail', email)
         return {
           id:    user.id,
           email: user.email,
@@ -53,9 +57,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
       async authorize(credentials) {
         if (!credentials?.phone || !credentials?.otp) return null
+        const phone = credentials.phone as string
+        if (await isLockedOut('otp_fail', phone)) {
+          // Too many wrong guesses: burn any live code so a new one is needed.
+          await prisma.oTP.updateMany({ where: { phone, purpose: 'login', used: false }, data: { used: true } })
+          return null
+        }
         const record = await prisma.oTP.findFirst({
           where: {
-            phone:     credentials.phone as string,
+            phone,
             code:      credentials.otp as string,
             purpose:   'login',
             used:      false,
@@ -63,8 +73,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           },
           include: { user: true },
         })
-        if (!record) return null
-        await prisma.oTP.update({ where: { id: record.id }, data: { used: true } })
+        if (!record) {
+          await recordFailure('otp_fail', phone)
+          return null
+        }
+        // Mark used atomically so the same code can't be redeemed twice in parallel.
+        const claimed = await prisma.oTP.updateMany({ where: { id: record.id, used: false }, data: { used: true } })
+        if (claimed.count === 0) return null
+        await clearFailures('otp_fail', phone)
         let user = record.user
         if (!user) {
           user = await prisma.user.create({

@@ -18,7 +18,12 @@ async function main() {
   console.log('🌱 Seeding Fondible database...')
 
   // Admin user
-  const adminHash = await bcrypt.hash('Admin@Fondible2025', 10)
+  // Never hard-code the admin password: it ends up public in git history.
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD
+  if (!adminPassword || adminPassword.length < 12) {
+    throw new Error('Set SEED_ADMIN_PASSWORD (12+ characters) before running the seed')
+  }
+  const adminHash = await bcrypt.hash(adminPassword, 12)
   const admin = await prisma.user.upsert({
     where:  { email: 'admin@fondible.in' },
     update: {},
@@ -292,9 +297,7 @@ If a cookie brand doesn't tell you what flour they use, that's usually the answe
   console.log('✅ Blog posts seeded')
 
   console.log('\n🎉 Fondible database seeded successfully!')
-  console.log('\nAdmin credentials:')
-  console.log('  Email:    admin@fondible.in')
-  console.log('  Password: Admin@Fondible2025')
+  console.log('\nAdmin login: admin@fondible.in (password from SEED_ADMIN_PASSWORD)')
 }
 
 main()

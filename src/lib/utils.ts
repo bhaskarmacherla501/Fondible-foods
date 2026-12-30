@@ -48,9 +48,13 @@ export function generateReferralCode(name: string): string {
 }
 
 export function generateOTP(length = 6): string {
-  return Math.floor(Math.random() * Math.pow(10, length))
-    .toString()
-    .padStart(length, '0')
+  // Cryptographically secure (Web Crypto works in Node 18+ and browsers);
+  // Math.random() codes can be predicted. Rejection sampling avoids bias.
+  const max   = 10 ** length
+  const limit = Math.floor(0x100000000 / max) * max
+  const buf   = new Uint32Array(1)
+  do { globalThis.crypto.getRandomValues(buf) } while (buf[0] >= limit)
+  return (buf[0] % max).toString().padStart(length, '0')
 }
 
 export function truncate(str: string, length: number): string {
