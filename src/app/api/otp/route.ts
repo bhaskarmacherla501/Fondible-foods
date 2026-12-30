@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
 
     // Rate limit: max 3 OTPs per 10 minutes
     const recent = await prisma.oTP.count({
-      where: { phone, createdAt: { gte: new Date(Date.now() - 10 * 60 * 1000) } },
+      where: { phone, purpose: 'login', createdAt: { gte: new Date(Date.now() - 10 * 60 * 1000) } },
     })
     if (recent >= 3) return NextResponse.json({ success: false, error: 'Too many OTP requests. Try again in 10 minutes.' }, { status: 429 })
 
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     })
 
     const code = generateOTP(6)
-    const otp  = await prisma.oTP.create({
+    await prisma.oTP.create({
       data: { phone, code, purpose: 'login', expiresAt: new Date(Date.now() + 10 * 60 * 1000) },
     })
 

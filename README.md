@@ -52,6 +52,8 @@ NEXTAUTH_URL=http://localhost:3007
 RAZORPAY_KEY_ID=rzp_test_...
 RAZORPAY_KEY_SECRET=...
 NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_...
+RAZORPAY_WEBHOOK_SECRET=...        # from Razorpay dashboard → Webhooks
+SEED_ADMIN_PASSWORD=...            # only needed when running the seed
 ```
 
 ### 4. Database Setup
@@ -79,7 +81,7 @@ npm run dev
 
 **Admin panel:** http://localhost:3007/admin
 - Email: `admin@fondible.in`
-- Password: `Admin@Fondible2025`
+- Password: whatever you set in `SEED_ADMIN_PASSWORD` before running the seed
 
 ---
 
@@ -254,7 +256,7 @@ vercel
 - [ ] Cloudinary configured
 - [ ] Run `prisma:migrate` against production DB
 - [ ] Run seed with admin credentials changed
-- [ ] Add Razorpay webhook URL in Razorpay dashboard
+- [ ] Add Razorpay webhook `https://fondible.in/api/webhooks/razorpay` (events: payment.captured, payment.failed, refund.processed) and set `RAZORPAY_WEBHOOK_SECRET` to its secret
 - [ ] Set `NODE_ENV=production`
 
 ---
