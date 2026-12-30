@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateStorefront } from '@/lib/cache'
 import { auth } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { z } from 'zod'
@@ -49,6 +50,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       const { id: variantId, ...variantFields } = variant
       await prisma.productVariant.update({ where: { id: variantId }, data: variantFields })
     }
+    revalidateStorefront()
 
     const updated = await prisma.product.findUnique({
       where: { id }, include: { category: true, variants: { orderBy: { sortOrder: 'asc' } } },
@@ -66,5 +68,6 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   if (!(await requireAdmin())) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
   const { id } = await params
   await prisma.product.update({ where: { id }, data: { isActive: false } })
+  revalidateStorefront()
   return NextResponse.json({ success: true })
 }

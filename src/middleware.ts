@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { auth } from '@/lib/auth'
+import { SITE_URL } from '@/lib/site'
 
 const PUBLIC_ROUTES   = ['/', '/about', '/shop', '/blog', '/contact', '/faq',
   '/our-ingredients', '/ingredients', '/privacy-policy', '/terms', '/shipping-policy',
@@ -31,7 +32,7 @@ export async function middleware(request: NextRequest) {
 
   // CORS for API routes
   if (pathname.startsWith('/api/')) {
-    response.headers.set('Access-Control-Allow-Origin', process.env.NEXT_PUBLIC_APP_URL ?? '*')
+    response.headers.set('Access-Control-Allow-Origin', SITE_URL)
     response.headers.set('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS')
     response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
     if (request.method === 'OPTIONS') return new NextResponse(null, { status: 204, headers: response.headers })

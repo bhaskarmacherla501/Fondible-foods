@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer'
 import prisma from '@/lib/prisma'
 import type { OrderStatus } from '@/types'
 import { ORDER_STATUS_LABELS } from '@/lib/utils'
+import { SITE_URL } from '@/lib/site'
 
 const transporter = nodemailer.createTransport({
   host:   process.env.SMTP_HOST,
@@ -71,7 +72,7 @@ export class NotificationService {
     const user = await prisma.user.findUnique({ where: { id: userId } })
     if (!user) return
 
-    const msg = `🍪 *Fondible Order Confirmed!*\n\nHi ${user.name ?? 'there'}!\nYour order *#${orderNumber}* worth ₹${total} has been placed.\n\nWe'll bake it fresh and update you shortly! 🌾\n\nTrack: ${process.env.NEXT_PUBLIC_APP_URL}/dashboard/orders`
+    const msg = `🍪 *Fondible Order Confirmed!*\n\nHi ${user.name ?? 'there'}!\nYour order *#${orderNumber}* worth ₹${total} has been placed.\n\nWe'll bake it fresh and update you shortly! 🌾\n\nTrack: ${SITE_URL}/dashboard/orders`
 
     if (user.phone) await NotificationService.sendWhatsApp(`91${user.phone}`, msg)
     if (user.email) {
@@ -94,7 +95,7 @@ export class NotificationService {
     if (!user) return
 
     const label = ORDER_STATUS_LABELS[status]
-    const msg = `📦 *Fondible Order Update*\n\nHi ${user.name ?? 'there'}!\nOrder *#${orderNumber}* is now *${label}*.\n\nTrack your order: ${process.env.NEXT_PUBLIC_APP_URL}/track-order?order=${orderNumber}`
+    const msg = `📦 *Fondible Order Update*\n\nHi ${user.name ?? 'there'}!\nOrder *#${orderNumber}* is now *${label}*.\n\nTrack your order: ${SITE_URL}/track-order?order=${orderNumber}`
 
     if (user.phone) await NotificationService.sendWhatsApp(`91${user.phone}`, msg)
     await NotificationService.createInApp(userId, {
@@ -120,7 +121,7 @@ export class NotificationService {
       <h2 style="color:#2C1810;font-size:22px;">Order #${orderNumber}</h2>
       <p style="color:#5C3D2E;font-size:15px;">Status: <strong>${ORDER_STATUS_LABELS[status] ?? status}</strong></p>
       <p style="color:#5C3D2E;font-size:15px;">Total: <strong>₹${total}</strong></p>
-      <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard/orders"
+      <a href="${SITE_URL}/dashboard/orders"
          style="display:inline-block;background:#C8820A;color:#fff;padding:14px 28px;border-radius:100px;text-decoration:none;font-weight:700;margin-top:20px;">
         Track My Order
       </a>

@@ -9,6 +9,10 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
+    q: 'How much is in a pack?',
+    a: 'Each pack is 230 g, which is approximately 12 cookies.',
+  },
+  {
     q: 'Are Fondible cookies healthy?',
     a: 'They\'re made with genuinely clean ingredients — whole wheat, real butter, whole nuts, jaggery. We wouldn\'t call any cookie a health food, but we will say there\'s nothing in ours that shouldn\'t be there.',
   },

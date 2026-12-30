@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateStorefront } from '@/lib/cache'
 import { auth } from '@/lib/auth'
 import prisma from '@/lib/prisma'
-import { getStoreSettings } from '@/lib/settings'
+import { getStoreSettingsFresh } from '@/lib/settings'
 import { z } from 'zod'
 
 async function requireAdmin() {
@@ -12,7 +13,7 @@ async function requireAdmin() {
 
 export async function GET() {
   if (!(await requireAdmin())) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-  const settings = await getStoreSettings()
+  const settings = await getStoreSettingsFresh()
   return NextResponse.json({ success: true, data: settings })
 }
 
@@ -33,8 +34,9 @@ export async function PATCH(req: NextRequest) {
     if (!(await requireAdmin())) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
 
     const data     = updateSchema.parse(await req.json())
-    const existing = await getStoreSettings()
+    const existing = await getStoreSettingsFresh()
     const settings = await prisma.storeSetting.update({ where: { id: existing.id }, data })
+    revalidateStorefront()
     return NextResponse.json({ success: true, data: settings })
   } catch (err) {
     if (err instanceof z.ZodError)

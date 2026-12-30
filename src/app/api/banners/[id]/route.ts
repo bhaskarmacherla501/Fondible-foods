@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateStorefront } from '@/lib/cache'
 import { auth } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { z } from 'zod'
@@ -43,6 +44,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         endsAt:   data.endsAt ? new Date(data.endsAt) : undefined,
       },
     })
+    revalidateStorefront()
     return NextResponse.json({ success: true, data: banner })
   } catch (err) {
     if (err instanceof z.ZodError)
@@ -56,5 +58,6 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   if (!(await requireAdmin())) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
   const { id } = await params
   await prisma.banner.delete({ where: { id } })
+  revalidateStorefront()
   return NextResponse.json({ success: true })
 }

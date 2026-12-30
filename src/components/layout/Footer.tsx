@@ -15,7 +15,6 @@ const FOOTER_LINKS = {
   company:  [
     { label: 'About Fondible',   href: '/about' },
     { label: 'Our Ingredients',  href: '/our-ingredients' },
-    { label: 'Ingredients',      href: '/ingredients' },
     { label: 'Blog & Recipes',   href: '/blog' },
     { label: 'Careers',          href: '/careers' },
     { label: 'Franchise',        href: '/franchise' },
@@ -99,7 +98,7 @@ export async function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-cream/8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-cream/40">© 2025 Fondible · Made with ❤️ in India</p>
+          <p className="text-xs text-cream/40">© {new Date().getFullYear()} Fondible · Made with ❤️ in India</p>
           <div className="flex items-center gap-3">
             {['Made Fresh Daily', 'Real Butter', 'Whole Wheat & Real Grains'].map(b => (
               <span key={b} className="text-2xs font-semibold tracking-wider uppercase text-cream/30 bg-cream/5 border border-cream/8 rounded-full px-2.5 py-1">

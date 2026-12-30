@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { Minus, Plus, ShoppingBag } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useCartStore } from '@/store/cart.store'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice, packLabel } from '@/lib/utils'
 
 interface Variant {
   id: string
@@ -12,6 +12,7 @@ interface Variant {
   price: number
   comparePrice: number | null
   stock: number
+  weight?: number | null
 }
 
 export function ProductActions({
@@ -67,12 +68,13 @@ export function ProductActions({
       )}
 
       {/* Price */}
-      <div className="flex items-baseline gap-3 mb-6">
+      <div className="flex items-baseline gap-3 mb-1">
         <span className="font-display text-3xl font-semibold text-brown">{formatPrice(variant.price)}</span>
         {variant.comparePrice && variant.comparePrice > variant.price && (
           <span className="text-brown/40 line-through text-lg">{formatPrice(variant.comparePrice)}</span>
         )}
       </div>
+      <p className="text-sm text-brown/60 mb-6">{packLabel(variant)}</p>
 
       {outOfStock ? (
         <p className="text-sm font-semibold text-red-500 mb-6">Out of stock</p>

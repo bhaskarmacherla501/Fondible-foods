@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { ShiprocketService } from '@/services/shiprocket.service'
-import { getStoreSettings } from '@/lib/settings'
+import { getStoreSettingsFresh } from '@/lib/settings'
 import { validatePincode } from '@/lib/utils'
 
 export async function POST(req: NextRequest) {
@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     cod: boolean
   }
 
-  const settings = await getStoreSettings()
+  const settings = await getStoreSettingsFresh()
 
   if (!validatePincode(pincode) || !items?.length) {
     return NextResponse.json({

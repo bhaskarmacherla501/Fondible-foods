@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { getStoreSettings } from '@/lib/settings'
+import { getStoreSettingsFresh } from '@/lib/settings'
 import { StoreSettingsForm } from '@/components/dashboard/StoreSettingsForm'
 
 export const metadata: Metadata = { title: 'Settings | Fondible Admin' }
 export const dynamic = 'force-dynamic'
 
 export default async function AdminSettingsPage() {
-  const settings = await getStoreSettings()
+  const settings = await getStoreSettingsFresh()
 
   return (
     <div className="space-y-6">

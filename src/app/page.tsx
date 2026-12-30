@@ -13,6 +13,7 @@ import { BlogPreview }       from '@/components/home/BlogPreview'
 import { StickyWA }          from '@/components/common/StickyWA'
 import prisma                from '@/lib/prisma'
 import { getStoreSettings }  from '@/lib/settings'
+import { storefrontCache }   from '@/lib/cache'
 
 export const metadata: Metadata = {
   title:       'Fondible — Better Food. Better Living.',
@@ -20,33 +21,33 @@ export const metadata: Metadata = {
   alternates:  { canonical: 'https://fondible.in' },
 }
 
-async function getFeaturedProducts() {
+const getFeaturedProducts = storefrontCache(async () => {
   return prisma.product.findMany({
     where:   { isActive: true, isFeatured: true },
     include: { variants: { where: { isActive: true }, orderBy: { sortOrder: 'asc' }, take: 1 } },
     orderBy: { createdAt: 'desc' },
     take:    6,
   })
-}
+}, 'home-getFeaturedProducts')
 
-async function getTestimonials() {
+const getTestimonials = storefrontCache(async () => {
   return prisma.review.findMany({
     where:   { isApproved: true, rating: 5 },
     include: { user: { select: { name: true, image: true } }, product: { select: { name: true } } },
     orderBy: { createdAt: 'desc' },
     take:    6,
   })
-}
+}, 'home-getTestimonials')
 
-async function getLatestBlogs() {
+const getLatestBlogs = storefrontCache(async () => {
   return prisma.blog.findMany({
     where:   { isPublished: true },
     orderBy: { publishedAt: 'desc' },
     take:    3,
   })
-}
+}, 'home-getLatestBlogs')
 
-async function getActiveBanners() {
+const getActiveBanners = storefrontCache(async () => {
   const now = new Date()
   return prisma.banner.findMany({
     where: {
@@ -58,7 +59,7 @@ async function getActiveBanners() {
     },
     orderBy: { sortOrder: 'asc' },
   })
-}
+}, 'home-getActiveBanners')
 
 export default async function HomePage() {
   const [products, testimonials, blogs, banners, settings] = await Promise.all([

@@ -5,10 +5,16 @@ import { notFound } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
 import prisma from '@/lib/prisma'
 import { formatDate } from '@/lib/utils'
+import { storefrontCache } from '@/lib/cache'
+
+const getBlog = storefrontCache(
+  (slug: string) => prisma.blog.findUnique({ where: { slug, isPublished: true } }),
+  'blog-by-slug',
+)
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const blog = await prisma.blog.findUnique({ where: { slug, isPublished: true } })
+  const blog = await getBlog(slug)
   if (!blog) return {}
 
   return {
@@ -25,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const blog = await prisma.blog.findUnique({ where: { slug, isPublished: true } })
+  const blog = await getBlog(slug)
   if (!blog) notFound()
 
   const paragraphs = blog.content.split(/\n\s*\n/).filter(Boolean)

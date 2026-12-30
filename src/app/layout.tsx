@@ -9,6 +9,8 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import prisma from '@/lib/prisma'
 import { getStoreSettings } from '@/lib/settings'
+import { SITE_URL } from '@/lib/site'
+import { storefrontCache } from '@/lib/cache'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -31,13 +33,13 @@ const DEFAULT_DESCRIPTION = 'Premium cookies baked with whole wheat, real butter
 const DEFAULT_OG_IMAGE    = '/images/og-image.jpg'
 const DEFAULT_KEYWORDS    = ['whole wheat cookies', 'real butter cookies', 'jaggery cookies', 'clean ingredient cookies', 'no refined sugar cookies', 'healthy cookies India', 'no preservative cookies', 'artisanal cookies India', 'Fondible', 'no maida cookies', 'whole ingredient baking']
 
-async function getSeoSettings() {
+const getSeoSettings = storefrontCache(async () => {
   try {
     return await prisma.seoSetting.findFirst()
   } catch {
     return null
   }
-}
+}, 'seo-settings')
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSeoSettings()
@@ -48,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const index        = settings?.robotsIndex ?? true
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://fondible.in'),
+    metadataBase: new URL(SITE_URL),
     title: {
       default:  title,
       template: settings?.titleTemplate ?? '%s | Fondible',

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidateStorefront } from '@/lib/cache'
 import { auth } from '@/lib/auth'
 import prisma from '@/lib/prisma'
 import { slugify } from '@/lib/utils'
@@ -49,6 +50,7 @@ export async function POST(req: NextRequest) {
         publishedAt: data.isPublished ? new Date() : null,
       },
     })
+    revalidateStorefront()
     return NextResponse.json({ success: true, data: blog }, { status: 201 })
   } catch (err) {
     if (err instanceof z.ZodError)

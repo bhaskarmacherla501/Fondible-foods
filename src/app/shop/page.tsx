@@ -4,6 +4,16 @@ import { ProductService } from '@/services/product.service'
 import prisma from '@/lib/prisma'
 import { ProductCard } from '@/components/shop/ProductCard'
 import { cn } from '@/lib/utils'
+import { storefrontCache } from '@/lib/cache'
+
+const getCategories = storefrontCache(
+  () => prisma.category.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } }),
+  'shop-categories',
+)
+const getProducts = storefrontCache(
+  (page: number, limit: number, category?: string) => ProductService.getAll({ page, limit, category }),
+  'shop-products',
+)
 
 export const metadata: Metadata = {
   title:       'Shop — Whole Ingredient Cookies',
@@ -22,8 +32,8 @@ export default async function ShopPage({
   const page = Math.max(1, parseInt(pageParam ?? '1') || 1)
 
   const [categories, { products, pagination }] = await Promise.all([
-    prisma.category.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } }),
-    ProductService.getAll({ page, limit: PAGE_SIZE, category }),
+    getCategories(),
+    getProducts(page, PAGE_SIZE, category),
   ])
 
   return (

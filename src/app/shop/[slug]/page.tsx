@@ -7,6 +7,14 @@ import { ProductService } from '@/services/product.service'
 import { ProductActions } from '@/components/shop/ProductActions'
 import { ProductCard } from '@/components/shop/ProductCard'
 import { formatDate } from '@/lib/utils'
+import { SITE_URL } from '@/lib/site'
+import { storefrontCache } from '@/lib/cache'
+
+const getProduct = storefrontCache((slug: string) => ProductService.getBySlug(slug), 'product-by-slug')
+const getRelated = storefrontCache(
+  (id: string, categoryId: string) => ProductService.getRelated(id, categoryId, 4),
+  'product-related',
+)
 
 interface NutritionFacts {
   servingSize: string
@@ -21,7 +29,7 @@ interface NutritionFacts {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const product = await ProductService.getBySlug(slug)
+  const product = await getProduct(slug)
   if (!product) return {}
 
   return {
@@ -38,14 +46,59 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const product = await ProductService.getBySlug(slug)
+  const product = await getProduct(slug)
   if (!product) notFound()
 
-  const related = await ProductService.getRelated(product.id, product.categoryId, 4)
+  const related = await getRelated(product.id, product.categoryId)
   const nutrition = product.nutritionFacts as NutritionFacts | null
+
+  // Google product rich results: price, stock and rating in search listings.
+  const absolute = (src: string) => (src.startsWith('http') ? src : `${SITE_URL}${src}`)
+  const productLd = {
+    '@context':  'https://schema.org',
+    '@type':     'Product',
+    name:        product.name,
+    description: product.seoDesc ?? product.shortDesc ?? undefined,
+    image:       product.images.map(absolute),
+    sku:         product.variants[0]?.sku,
+    brand:       { '@type': 'Brand', name: 'Fondible' },
+    ...(product.variants[0]?.weight ? {
+      weight: { '@type': 'QuantitativeValue', value: product.variants[0].weight, unitCode: 'GRM' },
+    } : {}),
+    url:         `${SITE_URL}/shop/${product.slug}`,
+    offers: product.variants.map(v => ({
+      '@type':        'Offer',
+      name:           v.name,
+      sku:            v.sku,
+      price:          v.price.toFixed(2),
+      priceCurrency:  'INR',
+      availability:   v.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition:  'https://schema.org/NewCondition',
+      url:            `${SITE_URL}/shop/${product.slug}`,
+    })),
+    ...(product.reviewCount > 0 ? {
+      aggregateRating: {
+        '@type':       'AggregateRating',
+        ratingValue:   product.averageRating.toFixed(1),
+        reviewCount:   product.reviewCount,
+      },
+    } : {}),
+  }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type':    'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Shop',       item: `${SITE_URL}/shop` },
+      { '@type': 'ListItem', position: 2, name: product.name, item: `${SITE_URL}/shop/${product.slug}` },
+    ],
+  }
+  // Escape "<" so product text can never close the script tag.
+  const ld = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') })
 
   return (
     <div className="page-container py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(productLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(breadcrumbLd)} />
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs text-brown/50 mb-8">
         <Link href="/shop" className="hover:text-gold">Shop</Link>

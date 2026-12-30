@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { revalidateStorefront } from '@/lib/cache'
 import { generateOrderNumber, getPaginationMeta } from '@/lib/utils'
 import { NotificationService } from './notification.service'
 import { ShiprocketService } from './shiprocket.service'
@@ -115,6 +116,7 @@ export class OrderService {
       return created
     })
 
+    revalidateStorefront() // stock changed
     NotificationService.orderPlaced(data.userId, order.orderNumber, order.total).catch(console.error)
 
     return order
@@ -205,6 +207,8 @@ export class OrderService {
 
       return updated
     })
+
+    if (status === 'CANCELLED') revalidateStorefront() // stock restored
 
     NotificationService.orderStatusUpdate(
       order.userId, order.orderNumber, status
