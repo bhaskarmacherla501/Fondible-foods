@@ -1,16 +1,22 @@
 // src/app/api/sitemap/route.ts
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { SITE_URL } from '@/lib/site'
+
+// Built per request (and cached by Vercel's CDN for a day via the header
+// below), not at build time: new products appear without a redeploy, and the
+// build no longer needs database access.
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const BASE = process.env.NEXT_PUBLIC_APP_URL ?? 'https://fondible.in'
+  const BASE = SITE_URL
 
   const [products, blogs] = await Promise.all([
     prisma.product.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
     prisma.blog.findMany({ where: { isPublished: true }, select: { slug: true, updatedAt: true } }),
   ])
 
-  const staticPages = ['', '/about', '/shop', '/our-ingredients', '/ingredients',
+  const staticPages = ['', '/about', '/shop', '/our-ingredients',
     '/contact', '/faq', '/corporate-gifting', '/franchise', '/careers',
     '/privacy-policy', '/terms', '/shipping-policy', '/return-policy', '/blog', '/track-order']
 

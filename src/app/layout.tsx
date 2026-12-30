@@ -9,6 +9,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import prisma from '@/lib/prisma'
 import { getStoreSettings } from '@/lib/settings'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const index        = settings?.robotsIndex ?? true
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://fondible.in'),
+    metadataBase: new URL(SITE_URL),
     title: {
       default:  title,
       template: settings?.titleTemplate ?? '%s | Fondible',

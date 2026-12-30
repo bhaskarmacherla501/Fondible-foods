@@ -14,6 +14,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Basic hardening for every page (clickjacking, MIME sniffing, referrer leaks).
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
         source: '/api/:path*',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -21,6 +31,12 @@ const nextConfig = {
           { key: 'X-XSS-Protection', value: '1; mode=block' },
         ],
       },
+    ]
+  },
+  async redirects() {
+    return [
+      // Old address, still linked from outside and indexed by Google.
+      { source: '/ingredients', destination: '/our-ingredients', permanent: true },
     ]
   },
   async rewrites() {

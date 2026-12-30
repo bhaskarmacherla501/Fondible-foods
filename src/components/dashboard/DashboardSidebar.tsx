@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import {
   LayoutDashboard, ShoppingBag, MapPin, Heart,
-  Gift, Star, Bell, FileText, RefreshCw, LogOut, Tag
+  Bell, LogOut
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -14,11 +14,7 @@ const LINKS = [
   { href: '/dashboard/orders',           icon: ShoppingBag,     label: 'My Orders'         },
   { href: '/dashboard/addresses',        icon: MapPin,          label: 'Addresses'         },
   { href: '/dashboard/wishlist',         icon: Heart,           label: 'Wishlist'          },
-  { href: '/dashboard/subscriptions',    icon: RefreshCw,       label: 'Subscriptions'     },
-  { href: '/dashboard/rewards',          icon: Star,            label: 'Rewards & Points'  },
-  { href: '/dashboard/referral',         icon: Gift,            label: 'Refer & Earn'      },
   { href: '/dashboard/notifications',    icon: Bell,            label: 'Notifications'     },
-  { href: '/dashboard/invoices',         icon: FileText,        label: 'Invoices'          },
 ]
 
 interface Props {
