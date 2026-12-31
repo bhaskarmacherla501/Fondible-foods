@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import { Toaster } from 'react-hot-toast'
 import { SessionProvider } from 'next-auth/react'
@@ -13,19 +13,32 @@ import { SITE_URL } from '@/lib/site'
 import { storefrontCache } from '@/lib/cache'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
+// Fonts are bundled in src/app/fonts (SIL Open Font License) instead of being
+// downloaded from Google Fonts at build time: Google occasionally returns
+// responses next/font can't parse, which failed production builds.
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-garamond-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/cormorant-garamond-latin-300-italic.woff2', weight: '300', style: 'italic' },
+    { path: './fonts/cormorant-garamond-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/cormorant-garamond-latin-400-italic.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/cormorant-garamond-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/cormorant-garamond-latin-600-italic.woff2', weight: '600', style: 'italic' },
+  ],
   variable: '--font-display',
-  weight: ['300', '400', '600'],
-  style: ['normal', 'italic'],
-  display: 'swap',
+  display:  'swap',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
+  src: [
+    { path: './fonts/dm-sans-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/dm-sans-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/dm-sans-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/dm-sans-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-body',
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
+  display:  'swap',
 })
 
 const DEFAULT_TITLE       = 'Fondible — Better Food. Better Living.'
