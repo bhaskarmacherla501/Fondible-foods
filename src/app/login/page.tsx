@@ -7,6 +7,10 @@ import toast from 'react-hot-toast'
 import { Loader2 } from 'lucide-react'
 import { validatePhone } from '@/lib/utils'
 
+// Phone OTP needs a message delivery service (SMS or an approved WhatsApp
+// template). Set NEXT_PUBLIC_PHONE_OTP_ENABLED=true once one is connected.
+const PHONE_OTP_ENABLED = process.env.NEXT_PUBLIC_PHONE_OTP_ENABLED === 'true'
+
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -90,7 +94,8 @@ function LoginForm() {
             <div className="h-px bg-brown/10 flex-1" />
           </div>
 
-          {/* Mode toggle */}
+          {/* Mode toggle: Phone OTP only once an OTP delivery service is set up */}
+          {PHONE_OTP_ENABLED && (
           <div className="flex gap-2 mb-6 bg-cream rounded-xl p-1">
             <button onClick={() => setMode('email')}
               className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'email' ? 'bg-white text-brown shadow-brand-sm' : 'text-brown/70'}`}>
@@ -101,8 +106,9 @@ function LoginForm() {
               Phone OTP
             </button>
           </div>
+          )}
 
-          {mode === 'email' ? (
+          {mode === 'email' || !PHONE_OTP_ENABLED ? (
             <form onSubmit={handleEmailLogin} className="space-y-4">
               <input type="email" required placeholder="Email address" value={email} autoCapitalize="off" autoCorrect="off"
                 onChange={e => setEmail(e.target.value)} className="input-base" />

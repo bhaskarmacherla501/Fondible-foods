@@ -5,6 +5,10 @@ import { NotificationService } from '@/services/notification.service'
 import { z } from 'zod'
 
 export async function POST(req: NextRequest) {
+  // Don't claim an OTP was sent when nothing can deliver it
+  if (process.env.NEXT_PUBLIC_PHONE_OTP_ENABLED !== 'true')
+    return NextResponse.json({ success: false, error: 'Phone login is not available yet. Please sign in with email or Google.' }, { status: 503 })
+
   try {
     const { phone } = z.object({ phone: z.string().min(10) }).parse(await req.json())
     if (!validatePhone(phone)) return NextResponse.json({ success: false, error: 'Invalid phone number' }, { status: 422 })
@@ -26,7 +30,11 @@ export async function POST(req: NextRequest) {
       data: { phone, code, purpose: 'login', expiresAt: new Date(Date.now() + 10 * 60 * 1000) },
     })
 
-    await NotificationService.sendOTP(phone, code)
+    const sent = await NotificationService.sendOTP(phone, code)
+    if (!sent) {
+      await prisma.oTP.updateMany({ where: { phone, purpose: 'login', used: false }, data: { used: true } })
+      return NextResponse.json({ success: false, error: "We couldn't send the code to WhatsApp. Please try again or sign in with email or Google." }, { status: 502 })
+    }
 
     // In dev, return the OTP for testing
     return NextResponse.json({

@@ -12,30 +12,55 @@ const transporter = nodemailer.createTransport({
 })
 
 export class NotificationService {
-  // ─── WhatsApp ──────────────────────────────────────────────────────────────
-  static async sendWhatsApp(phone: string, message: string) {
-    if (!process.env.WHATSAPP_API_TOKEN) return
+  // ─── WhatsApp (Meta WhatsApp Cloud API) ────────────────────────────────────
+  // WHATSAPP_API_VERSION lets the Graph API version be updated without a code
+  // change when Meta retires older versions.
+  private static whatsappUrl() {
+    const version = process.env.WHATSAPP_API_VERSION || 'v21.0'
+    return `https://graph.facebook.com/${version}/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`
+  }
+
+  private static async postWhatsApp(body: Record<string, unknown>): Promise<boolean> {
+    if (!process.env.WHATSAPP_API_TOKEN || !process.env.WHATSAPP_PHONE_NUMBER_ID) return false
     try {
-      const res = await fetch(
-        `https://graph.facebook.com/v18.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,
-        {
-          method:  'POST',
-          headers: {
-            Authorization: `Bearer ${process.env.WHATSAPP_API_TOKEN}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            messaging_product: 'whatsapp',
-            to:   phone,
-            type: 'text',
-            text: { body: message },
-          }),
-        }
-      )
-      if (!res.ok) console.error('WhatsApp send failed:', await res.text())
+      const res = await fetch(NotificationService.whatsappUrl(), {
+        method:  'POST',
+        headers: {
+          Authorization:  `Bearer ${process.env.WHATSAPP_API_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', ...body }),
+      })
+      if (!res.ok) {
+        console.error('WhatsApp send failed:', res.status, await res.text())
+        return false
+      }
+      return true
     } catch (err) {
       console.error('WhatsApp error:', err)
+      return false
     }
+  }
+
+  /**
+   * Free-form text. Meta only delivers these inside the 24-hour window after
+   * the customer last messaged the business; outside it they need a template.
+   */
+  static async sendWhatsApp(phone: string, message: string): Promise<boolean> {
+    return NotificationService.postWhatsApp({ to: phone, type: 'text', text: { body: message } })
+  }
+
+  /** Approved template message: deliverable at any time. */
+  static async sendWhatsAppTemplate(
+    phone: string,
+    name: string,
+    components: unknown[],
+    language = process.env.WHATSAPP_TEMPLATE_LANGUAGE || 'en',
+  ): Promise<boolean> {
+    return NotificationService.postWhatsApp({
+      to: phone, type: 'template',
+      template: { name, language: { code: language }, components },
+    })
   }
 
   // ─── Email ─────────────────────────────────────────────────────────────────
@@ -61,10 +86,22 @@ export class NotificationService {
   }
 
   // ─── OTP ───────────────────────────────────────────────────────────────────
-  static async sendOTP(phone: string, otp: string) {
-    await NotificationService.sendWhatsApp(`91${phone}`,
-      `🔐 Your Fondible OTP is *${otp}*. Valid for 10 minutes. Do not share with anyone.`
-    )
+  /**
+   * Sends a login code through an approved WhatsApp *authentication* template
+   * with a copy-code button (template name in WHATSAPP_OTP_TEMPLATE). Meta
+   * requires the code twice: once for the body text, once for the button.
+   * Returns false if nothing could be sent, so callers never claim success.
+   */
+  static async sendOTP(phone: string, otp: string): Promise<boolean> {
+    const template = process.env.WHATSAPP_OTP_TEMPLATE
+    if (!template) {
+      console.error('sendOTP: WHATSAPP_OTP_TEMPLATE is not set')
+      return false
+    }
+    return NotificationService.sendWhatsAppTemplate(`91${phone}`, template, [
+      { type: 'body', parameters: [{ type: 'text', text: otp }] },
+      { type: 'button', sub_type: 'url', index: '0', parameters: [{ type: 'text', text: otp }] },
+    ])
   }
 
   // ─── Order Events ──────────────────────────────────────────────────────────
