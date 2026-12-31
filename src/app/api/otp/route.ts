@@ -30,7 +30,11 @@ export async function POST(req: NextRequest) {
       data: { phone, code, purpose: 'login', expiresAt: new Date(Date.now() + 10 * 60 * 1000) },
     })
 
-    await NotificationService.sendOTP(phone, code)
+    const sent = await NotificationService.sendOTP(phone, code)
+    if (!sent) {
+      await prisma.oTP.updateMany({ where: { phone, purpose: 'login', used: false }, data: { used: true } })
+      return NextResponse.json({ success: false, error: "We couldn't send the code to WhatsApp. Please try again or sign in with email or Google." }, { status: 502 })
+    }
 
     // In dev, return the OTP for testing
     return NextResponse.json({
