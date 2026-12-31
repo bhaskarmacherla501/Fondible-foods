@@ -19,7 +19,7 @@ function ResetPasswordForm() {
     return (
       <p className="text-center text-brown">
         This reset link is incomplete.{' '}
-        <Link href="/forgot-password" className="text-gold font-semibold hover:underline">Request a new one</Link>
+        <Link href="/forgot-password" className="text-gold-deep font-semibold hover:underline">Request a new one</Link>
       </p>
     )
   }
@@ -68,7 +68,7 @@ export default function ResetPasswordPage() {
           <h1 className="section-title text-brown mt-2">Reset Password</h1>
         </div>
         <div className="card-base p-8">
-          <Suspense fallback={<Loader2 className="w-5 h-5 animate-spin mx-auto text-brown/40" />}>
+          <Suspense fallback={<Loader2 className="w-5 h-5 animate-spin mx-auto text-brown/65" />}>
             <ResetPasswordForm />
           </Suspense>
         </div>

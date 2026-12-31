@@ -16,7 +16,7 @@ export default async function NotificationsPage() {
 
       {notifications.length === 0 ? (
         <div className="card-base p-10 text-center">
-          <p className="text-brown/60">You&apos;re all caught up — no notifications yet.</p>
+          <p className="text-brown/75">You&apos;re all caught up — no notifications yet.</p>
         </div>
       ) : (
         <NotificationsClient

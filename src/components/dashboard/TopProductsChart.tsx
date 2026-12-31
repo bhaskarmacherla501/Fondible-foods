@@ -14,7 +14,7 @@ export function TopProductsChart({ data }: { data: ProductPoint[] }) {
   const max = Math.max(...data.map(d => d.revenue), 1)
 
   if (data.length === 0) {
-    return <p className="text-sm text-brown/50 py-8 text-center">No sales in this period yet.</p>
+    return <p className="text-sm text-brown/70 py-8 text-center">No sales in this period yet.</p>
   }
 
   return (
@@ -38,7 +38,7 @@ export function TopProductsChart({ data }: { data: ProductPoint[] }) {
               />
             </div>
             {active && (
-              <p className="text-xs text-brown/50 mt-1">{d.unitsSold} unit{d.unitsSold !== 1 ? 's' : ''} sold</p>
+              <p className="text-xs text-brown/70 mt-1">{d.unitsSold} unit{d.unitsSold !== 1 ? 's' : ''} sold</p>
             )}
           </div>
         )

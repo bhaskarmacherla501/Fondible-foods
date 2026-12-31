@@ -30,7 +30,7 @@ export default function CareersPage() {
               <v.icon className="w-6 h-6 text-gold" />
             </div>
             <h3 className="font-semibold text-brown mb-2">{v.title}</h3>
-            <p className="text-sm text-brown/60">{v.desc}</p>
+            <p className="text-sm text-brown/75">{v.desc}</p>
           </div>
         ))}
       </div>

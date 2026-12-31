@@ -20,10 +20,10 @@ export function RevenueChart({ data }: { data: DayPoint[] }) {
         {hovered ? (
           <div className="text-right">
             <p className="text-lg font-bold text-brown">{formatPrice(hovered.revenue)}</p>
-            <p className="text-xs text-brown/50">{hovered.label}</p>
+            <p className="text-xs text-brown/70">{hovered.label}</p>
           </div>
         ) : (
-          <p className="text-lg font-bold text-brown">{formatPrice(data.reduce((s, d) => s + d.revenue, 0))} <span className="text-xs font-normal text-brown/50">total</span></p>
+          <p className="text-lg font-bold text-brown">{formatPrice(data.reduce((s, d) => s + d.revenue, 0))} <span className="text-xs font-normal text-brown/70">total</span></p>
         )}
       </div>
       <div className="flex items-end gap-[3px] h-40" onMouseLeave={() => setHoverIdx(null)}>
@@ -47,7 +47,7 @@ export function RevenueChart({ data }: { data: DayPoint[] }) {
           )
         })}
       </div>
-      <div className="flex justify-between mt-2 text-2xs text-brown/40">
+      <div className="flex justify-between mt-2 text-2xs text-brown/65">
         <span>{data[0]?.label}</span>
         <span>{data[data.length - 1]?.label}</span>
       </div>

@@ -24,22 +24,22 @@ export default async function DashboardOverviewPage() {
         <div className="stat-card">
           <ShoppingBag className="w-5 h-5 text-gold" />
           <p className="text-2xl font-bold text-brown">{recentOrders.length}</p>
-          <p className="text-xs text-brown/50">Recent Orders</p>
+          <p className="text-xs text-brown/70">Recent Orders</p>
         </div>
         <div className="stat-card">
           <Star className="w-5 h-5 text-gold" />
           <p className="text-2xl font-bold text-brown">{user?.rewardPoints ?? 0}</p>
-          <p className="text-xs text-brown/50">Reward Points</p>
+          <p className="text-xs text-brown/70">Reward Points</p>
         </div>
         <div className="stat-card">
           <MapPin className="w-5 h-5 text-gold" />
           <p className="text-2xl font-bold text-brown">{addressCount}</p>
-          <p className="text-xs text-brown/50">Saved Addresses</p>
+          <p className="text-xs text-brown/70">Saved Addresses</p>
         </div>
         <div className="stat-card">
           <Heart className="w-5 h-5 text-gold" />
           <p className="text-2xl font-bold text-brown">{wishlistCount}</p>
-          <p className="text-xs text-brown/50">Wishlist Items</p>
+          <p className="text-xs text-brown/70">Wishlist Items</p>
         </div>
       </div>
 
@@ -47,12 +47,12 @@ export default async function DashboardOverviewPage() {
       <div className="card-base p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-xl font-semibold text-brown">Recent Orders</h2>
-          <Link href="/dashboard/orders" className="text-sm text-gold font-semibold hover:underline">View All</Link>
+          <Link href="/dashboard/orders" className="text-sm text-gold-deep font-semibold hover:underline">View All</Link>
         </div>
 
         {recentOrders.length === 0 ? (
           <div className="text-center py-10">
-            <p className="text-brown/60 mb-4">You haven&apos;t placed any orders yet.</p>
+            <p className="text-brown/75 mb-4">You haven&apos;t placed any orders yet.</p>
             <Link href="/shop" className="btn-primary">Start Shopping</Link>
           </div>
         ) : (
@@ -61,7 +61,7 @@ export default async function DashboardOverviewPage() {
               <li key={order.id} className="py-4 flex items-center justify-between gap-4">
                 <div>
                   <p className="font-semibold text-brown text-sm">{order.orderNumber}</p>
-                  <p className="text-xs text-brown/50">{formatDate(order.createdAt)} · {order.items.length} item{order.items.length !== 1 ? 's' : ''}</p>
+                  <p className="text-xs text-brown/70">{formatDate(order.createdAt)} · {order.items.length} item{order.items.length !== 1 ? 's' : ''}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={`badge ${ORDER_STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-800'}`}>

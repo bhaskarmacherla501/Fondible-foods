@@ -64,7 +64,7 @@ export default function TrackOrderPage() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="font-display text-2xl font-semibold text-brown">{order.orderNumber}</h2>
-              <p className="text-sm text-brown/50">Placed on {formatDateTime(order.createdAt)}</p>
+              <p className="text-sm text-brown/70">Placed on {formatDateTime(order.createdAt)}</p>
             </div>
             <span className={`badge ${ORDER_STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-800'}`}>
               {ORDER_STATUS_LABELS[order.status] ?? order.status}
@@ -83,8 +83,8 @@ export default function TrackOrderPage() {
                       </div>
                       <div>
                         <p className="text-sm font-medium text-brown">{ORDER_STATUS_LABELS[t.status] ?? t.status}</p>
-                        {t.note && <p className="text-xs text-brown/50">{t.note}</p>}
-                        <p className="text-xs text-brown/40">{formatDateTime(t.createdAt)}</p>
+                        {t.note && <p className="text-xs text-brown/70">{t.note}</p>}
+                        <p className="text-xs text-brown/65">{formatDateTime(t.createdAt)}</p>
                       </div>
                     </li>
                   ))}
@@ -95,7 +95,7 @@ export default function TrackOrderPage() {
                 <h3 className="font-semibold text-brown mb-3 flex items-center gap-2"><Package className="w-4 h-4 text-gold" /> Delivering To</h3>
                 <p className="text-sm text-brown/70">{order.address.city}, {order.address.state} — {order.address.pincode}</p>
                 {order.expectedDelivery && (
-                  <p className="text-sm text-brown/50 mt-1">Expected by {formatDateTime(order.expectedDelivery)}</p>
+                  <p className="text-sm text-brown/70 mt-1">Expected by {formatDateTime(order.expectedDelivery)}</p>
                 )}
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function TrackOrderPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-brown truncate">{item.name}</p>
-                      <p className="text-xs text-brown/50">Qty {item.quantity}</p>
+                      <p className="text-xs text-brown/70">Qty {item.quantity}</p>
                     </div>
                     <span className="text-sm font-semibold text-brown">{formatPrice(item.total)}</span>
                   </li>
@@ -119,7 +119,7 @@ export default function TrackOrderPage() {
               <div className="flex justify-between font-bold text-brown pt-3 border-t border-cream-dark">
                 <span>Total</span><span>{formatPrice(order.total)}</span>
               </div>
-              <p className="text-xs text-brown/50 mt-2">Payment Method: {order.paymentMethod}</p>
+              <p className="text-xs text-brown/70 mt-2">Payment Method: {order.paymentMethod}</p>
             </div>
           </div>
         </div>

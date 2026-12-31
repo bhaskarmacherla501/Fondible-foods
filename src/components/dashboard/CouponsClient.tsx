@@ -77,7 +77,7 @@ export function CouponsClient({ coupons }: { coupons: Coupon[] }) {
   return (
     <div className="space-y-6">
       <div className="card-base overflow-hidden">
-        <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 px-5 py-3 bg-cream text-xs font-bold uppercase tracking-wider text-brown/50">
+        <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 px-5 py-3 bg-cream text-xs font-bold uppercase tracking-wider text-brown/70">
           <span>Coupon</span>
           <span className="w-24 text-right">Value</span>
           <span className="w-24 text-right">Used</span>
@@ -89,7 +89,7 @@ export function CouponsClient({ coupons }: { coupons: Coupon[] }) {
             <div key={c.id} className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-center px-5 py-4">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-brown">{c.code}</p>
-                <p className="text-xs text-brown/50 truncate">{c.description ?? '—'}{c.minOrderAmount ? ` · Min ${formatPrice(c.minOrderAmount)}` : ''}{c.expiresAt ? ` · Expires ${formatDate(c.expiresAt)}` : ''}</p>
+                <p className="text-xs text-brown/70 truncate">{c.description ?? '—'}{c.minOrderAmount ? ` · Min ${formatPrice(c.minOrderAmount)}` : ''}{c.expiresAt ? ` · Expires ${formatDate(c.expiresAt)}` : ''}</p>
               </div>
               <span className="w-24 text-right text-sm text-brown/70">
                 {c.type === 'PERCENTAGE' ? `${c.value}%` : c.type === 'FLAT' ? formatPrice(c.value) : c.type === 'FREE_SHIPPING' ? 'Free Ship' : `${c.value}`}

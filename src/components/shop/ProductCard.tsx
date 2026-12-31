@@ -26,27 +26,30 @@ export function ProductCard({ product }: { product: ProductCardData }) {
     <div className="card-base card-hover overflow-hidden group">
       <Link href={`/shop/${product.slug}`} className="block relative aspect-square bg-cream-dark overflow-hidden">
         {product.images[0] && (
-          <Image src={product.images[0]} alt={product.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          <Image src={product.images[0]} alt={product.name} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw"
             className="object-cover group-hover:scale-105 transition-transform duration-500" />
         )}
-        {product.isBestseller && <span className="badge-gold absolute top-3 left-3">Bestseller</span>}
-        {product.isNew && <span className="badge-brown absolute top-3 right-3">New</span>}
+        {product.isBestseller && <span className="badge-gold absolute top-2 left-2 sm:top-3 sm:left-3">Bestseller</span>}
+        {product.isNew && <span className="badge-brown absolute top-2 right-2 sm:top-3 sm:right-3">New</span>}
       </Link>
-      <div className="p-5">
+      <div className="p-3 sm:p-5">
         <Link href={`/shop/${product.slug}`}>
-          <h3 className="product-card-title text-brown mb-1">{product.name}</h3>
+          <h3 className="product-card-title text-brown mb-1 leading-snug">{product.name}</h3>
         </Link>
-        {product.shortDesc && <p className="product-card-meta text-brown/60 mb-3 line-clamp-2">{product.shortDesc}</p>}
-        <div className="flex items-center gap-1 mb-3 text-xs text-brown/50">
-          <Star className="w-3.5 h-3.5 text-gold fill-gold" />
-          {product.averageRating.toFixed(1)} ({product.reviewCount})
-        </div>
-        <div className="flex items-center justify-between">
+        {product.shortDesc && <p className="product-card-meta text-brown/75 mb-3 line-clamp-2 hidden sm:block">{product.shortDesc}</p>}
+        {/* Only show ratings once real reviews exist: "0.0 (0)" reads as "nobody buys this" */}
+        {product.reviewCount > 0 && (
+          <div className="flex items-center gap-1 mb-3 text-xs text-brown/70">
+            <Star className="w-3.5 h-3.5 text-gold fill-gold" aria-hidden="true" />
+            {product.averageRating.toFixed(1)} ({product.reviewCount})
+          </div>
+        )}
+        <div className="flex items-end justify-between gap-2">
           <span>
-            <span className="block font-display text-xl font-semibold text-brown">
+            <span className="block font-display text-lg sm:text-xl font-semibold text-brown">
               {variant ? formatPrice(variant.price) : '—'}
             </span>
-            {variant && <span className="block text-2xs text-brown/50">{packLabel(variant)}</span>}
+            {variant && <span className="block text-2xs text-brown/70 leading-tight">{packLabel(variant)}</span>}
           </span>
           {variant && (
             <button
@@ -56,7 +59,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
                 image: product.images[0] ?? '', stock: variant.stock,
               })}
               disabled={variant.stock <= 0}
-              className="p-2.5 rounded-xl bg-brown text-cream hover:bg-gold transition-colors disabled:opacity-40 disabled:hover:bg-brown"
+              className="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-brown text-cream hover:bg-gold transition-colors disabled:opacity-40 disabled:hover:bg-brown"
               aria-label={`Add ${product.name} to cart`}
             >
               <ShoppingBag className="w-4 h-4" />
@@ -64,7 +67,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           )}
         </div>
         {variant && variant.stock <= 0 && (
-          <p className="text-xs text-red-500 mt-2">Out of stock</p>
+          <p className="text-xs text-red-700 mt-2">Out of stock</p>
         )}
       </div>
     </div>

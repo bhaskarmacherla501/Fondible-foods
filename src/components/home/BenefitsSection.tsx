@@ -19,7 +19,7 @@ export function BenefitsSection() {
               {b.icon}
             </div>
             <h3 className="benefit-card-title text-brown mb-2">{b.title}</h3>
-            <p className="text-sm text-brown/60">{b.desc}</p>
+            <p className="text-sm text-brown/75">{b.desc}</p>
           </div>
         ))}
       </div>

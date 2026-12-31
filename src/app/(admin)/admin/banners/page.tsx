@@ -15,7 +15,7 @@ export default async function AdminBannersPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-3xl font-semibold text-brown">Banners</h1>
-          <p className="text-sm text-brown/60 mt-1">{banners.length} banners</p>
+          <p className="text-sm text-brown/75 mt-1">{banners.length} banners</p>
         </div>
         <Link href="/admin/banners/new" className="btn-primary py-2 px-4 text-sm">
           <Plus className="w-4 h-4" /> New Banner
@@ -24,7 +24,7 @@ export default async function AdminBannersPage() {
 
       <div className="card-base overflow-hidden">
         {banners.length === 0 ? (
-          <p className="text-center text-brown/50 py-12">No banners yet. Create your first one.</p>
+          <p className="text-center text-brown/70 py-12">No banners yet. Create your first one.</p>
         ) : (
           <div className="divide-y divide-cream-dark">
             {banners.map(banner => (
@@ -35,7 +35,7 @@ export default async function AdminBannersPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-brown truncate">{banner.title}</p>
-                  <p className="text-xs text-brown/50">Sort {banner.sortOrder} {banner.link ? `· Links to ${banner.link}` : ''}</p>
+                  <p className="text-xs text-brown/70">Sort {banner.sortOrder} {banner.link ? `· Links to ${banner.link}` : ''}</p>
                 </div>
                 <span className={`badge flex-shrink-0 ${banner.isActive ? 'badge-green' : 'bg-gray-100 text-gray-600'}`}>
                   {banner.isActive ? 'Active' : 'Inactive'}

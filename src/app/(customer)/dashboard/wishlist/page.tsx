@@ -17,7 +17,7 @@ export default async function WishlistPage() {
 
       {items.length === 0 ? (
         <div className="card-base p-10 text-center">
-          <p className="text-brown/60 mb-4">Your wishlist is empty.</p>
+          <p className="text-brown/75 mb-4">Your wishlist is empty.</p>
           <Link href="/shop" className="btn-primary">Browse Cookies</Link>
         </div>
       ) : (

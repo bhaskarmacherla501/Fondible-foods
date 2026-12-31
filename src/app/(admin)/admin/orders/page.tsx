@@ -35,11 +35,11 @@ export default async function AdminOrdersPage({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-3xl font-semibold text-brown">Orders</h1>
-          <p className="text-sm text-brown/60 mt-1">{pagination.total} total orders</p>
+          <p className="text-sm text-brown/75 mt-1">{pagination.total} total orders</p>
         </div>
         <form action="/admin/orders" method="get" className="relative">
           {status && <input type="hidden" name="status" value={status} />}
-          <Search className="w-4 h-4 text-brown/40 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-brown/65 absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" name="search" defaultValue={search} placeholder="Search order number..."
             className="input-base pl-9 py-2 text-sm w-64" />
         </form>
@@ -49,7 +49,7 @@ export default async function AdminOrdersPage({
       <div className="flex flex-wrap gap-2">
         {STATUS_TABS.map(s => (
           <Link key={s} href={`/admin/orders?${qs({ status: s === 'ALL' ? undefined : s, page: undefined })}`}
-            className={`badge ${(status ?? 'ALL') === s ? 'bg-brown text-cream' : 'bg-white text-brown/60 border border-brown/10 hover:border-gold'}`}>
+            className={`badge ${(status ?? 'ALL') === s ? 'bg-brown text-cream' : 'bg-white text-brown/75 border border-brown/10 hover:border-gold'}`}>
             {s === 'ALL' ? 'All' : ORDER_STATUS_LABELS[s] ?? s}
           </Link>
         ))}
@@ -58,7 +58,7 @@ export default async function AdminOrdersPage({
       {/* Table */}
       <div className="card-base overflow-hidden">
         {orders.length === 0 ? (
-          <p className="text-center text-brown/50 py-12">No orders found.</p>
+          <p className="text-center text-brown/70 py-12">No orders found.</p>
         ) : (
           <div className="divide-y divide-cream-dark">
             {orders.map(order => (
@@ -66,7 +66,7 @@ export default async function AdminOrdersPage({
                 className="flex items-center justify-between gap-4 p-5 hover:bg-cream/60 transition-colors">
                 <div className="min-w-0">
                   <p className="font-semibold text-brown text-sm">{order.orderNumber}</p>
-                  <p className="text-xs text-brown/50 truncate">
+                  <p className="text-xs text-brown/70 truncate">
                     {order.user.name ?? order.user.email ?? order.user.phone} · {formatDate(order.createdAt)} · {order.items.length} item{order.items.length !== 1 ? 's' : ''}
                   </p>
                 </div>
@@ -75,7 +75,7 @@ export default async function AdminOrdersPage({
                     {ORDER_STATUS_LABELS[order.status] ?? order.status}
                   </span>
                   <span className="text-sm font-semibold text-brown w-20 text-right">{formatPrice(order.total)}</span>
-                  <ChevronRight className="w-4 h-4 text-brown/40" />
+                  <ChevronRight className="w-4 h-4 text-brown/65" />
                 </div>
               </Link>
             ))}
@@ -88,7 +88,7 @@ export default async function AdminOrdersPage({
         <div className="flex justify-center items-center gap-4">
           <Link href={`/admin/orders?${qs({ page: String(page - 1) })}`}
             className={`btn-secondary ${!pagination.hasPrev ? 'pointer-events-none opacity-40' : ''}`}>Previous</Link>
-          <span className="text-sm text-brown/60">Page {pagination.page} of {pagination.totalPages}</span>
+          <span className="text-sm text-brown/75">Page {pagination.page} of {pagination.totalPages}</span>
           <Link href={`/admin/orders?${qs({ page: String(page + 1) })}`}
             className={`btn-secondary ${!pagination.hasNext ? 'pointer-events-none opacity-40' : ''}`}>Next</Link>
         </div>

@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
                 If an account exists for <span className="font-semibold">{email}</span>, we&apos;ve emailed a link
                 to reset your password. It expires in 30 minutes.
               </p>
-              <p className="text-sm text-brown/60">Can&apos;t find it? Check your spam folder.</p>
+              <p className="text-sm text-brown/75">Can&apos;t find it? Check your spam folder.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -58,8 +58,8 @@ export default function ForgotPasswordPage() {
             </form>
           )}
 
-          <p className="text-center text-sm text-brown/60 mt-6">
-            Remembered it? <Link href="/login" className="text-gold font-semibold hover:underline">Back to Sign In</Link>
+          <p className="text-center text-sm text-brown/75 mt-6">
+            Remembered it? <Link href="/login" className="text-gold-deep font-semibold hover:underline">Back to Sign In</Link>
           </p>
         </div>
       </div>

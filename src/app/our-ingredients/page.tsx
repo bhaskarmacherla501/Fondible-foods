@@ -67,7 +67,7 @@ export default function OurIngredientsPage() {
                 {p.icon}
               </div>
               <h3 className="font-display text-2xl font-semibold text-brown mb-2">{p.heading}</h3>
-              <p className="text-sm text-brown/60 leading-relaxed">{p.body}</p>
+              <p className="text-sm text-brown/75 leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>

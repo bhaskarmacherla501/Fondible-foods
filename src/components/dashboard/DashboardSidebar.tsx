@@ -38,7 +38,7 @@ export function DashboardSidebar({ user }: Props) {
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-brown truncate">{user.name ?? 'Cookie Lover'}</p>
-            <p className="text-xs text-brown/50 truncate">{user.email}</p>
+            <p className="text-xs text-brown/70 truncate">{user.email}</p>
           </div>
         </div>
         <Link href="/dashboard/profile"

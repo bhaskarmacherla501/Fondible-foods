@@ -117,12 +117,12 @@ export function ProductEditForm({ product }: { product: ProductData }) {
               <div key={v.id} className="flex items-center gap-3">
                 <span className="text-sm text-brown/70 flex-1">{v.name}</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-xs text-brown/50">₹</span>
+                  <span className="text-xs text-brown/70">₹</span>
                   <input type="number" value={v.price} onChange={e => updateVariantField(v.id, 'price', Number(e.target.value))}
                     className="input-base w-24 py-2 text-sm" />
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-xs text-brown/50">Stock</span>
+                  <span className="text-xs text-brown/70">Stock</span>
                   <input type="number" value={v.stock} onChange={e => updateVariantField(v.id, 'stock', Number(e.target.value))}
                     className="input-base w-20 py-2 text-sm" />
                 </div>

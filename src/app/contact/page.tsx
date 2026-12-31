@@ -26,17 +26,17 @@ export default async function ContactPage() {
           <div className="card-base p-5">
             <Mail className="w-5 h-5 text-gold mb-2" />
             <p className="text-sm font-semibold text-brown">Email</p>
-            <p className="text-sm text-brown/60">{settings.supportEmail}</p>
+            <p className="text-sm text-brown/75">{settings.supportEmail}</p>
           </div>
           <div className="card-base p-5">
             <Phone className="w-5 h-5 text-gold mb-2" />
             <p className="text-sm font-semibold text-brown">WhatsApp / Phone</p>
-            <p className="text-sm text-brown/60">{settings.supportPhone}</p>
+            <p className="text-sm text-brown/75">{settings.supportPhone}</p>
           </div>
           <div className="card-base p-5">
             <MapPin className="w-5 h-5 text-gold mb-2" />
             <p className="text-sm font-semibold text-brown">Based in</p>
-            <p className="text-sm text-brown/60">{settings.address} — shipping pan-India</p>
+            <p className="text-sm text-brown/75">{settings.address} — shipping pan-India</p>
           </div>
         </div>
 

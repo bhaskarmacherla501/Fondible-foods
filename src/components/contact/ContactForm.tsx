@@ -37,7 +37,7 @@ export function ContactForm() {
       {sent ? (
         <div className="text-center py-10">
           <h2 className="font-display text-2xl font-semibold text-brown mb-2">Thanks for reaching out!</h2>
-          <p className="text-brown/60 mb-6">We usually reply within 24 hours.</p>
+          <p className="text-brown/75 mb-6">We usually reply within 24 hours.</p>
           <button onClick={() => setSent(false)} className="btn-secondary">Send Another Message</button>
         </div>
       ) : (

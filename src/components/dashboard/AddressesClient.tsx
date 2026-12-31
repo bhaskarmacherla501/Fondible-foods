@@ -74,12 +74,12 @@ export function AddressesClient({ addresses }: { addresses: Address[] }) {
               {addr.name} <span className="badge-gold ml-2">{addr.label}</span>
               {addr.isDefault && <span className="badge-green ml-2">Default</span>}
             </p>
-            <p className="text-brown/60">{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}, {addr.city}, {addr.state} — {addr.pincode}</p>
-            <p className="text-brown/50">{addr.phone}</p>
+            <p className="text-brown/75">{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}, {addr.city}, {addr.state} — {addr.pincode}</p>
+            <p className="text-brown/70">{addr.phone}</p>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
             {!addr.isDefault && (
-              <button onClick={() => handleSetDefault(addr.id)} className="p-2 rounded-lg hover:bg-gold/10 text-brown/50 hover:text-gold transition-colors" title="Set as default">
+              <button onClick={() => handleSetDefault(addr.id)} className="p-2 rounded-lg hover:bg-gold/10 text-brown/70 hover:text-gold transition-colors" title="Set as default">
                 <Star className="w-4 h-4" />
               </button>
             )}

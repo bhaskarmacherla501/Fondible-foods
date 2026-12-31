@@ -28,7 +28,7 @@ export function Testimonials({ reviews }: { reviews: TestimonialReview[] }) {
             </div>
             {r.title && <h3 className="font-semibold text-brown mb-1">{r.title}</h3>}
             {r.body && <p className="text-sm text-brown/70 mb-4">&ldquo;{r.body}&rdquo;</p>}
-            <div className="flex items-center justify-between text-xs text-brown/50">
+            <div className="flex items-center justify-between text-xs text-brown/70">
               <span className="font-medium">{r.user?.name ?? 'Verified Buyer'}</span>
               {r.product && <span>{r.product.name}</span>}
             </div>

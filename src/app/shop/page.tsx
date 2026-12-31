@@ -60,14 +60,17 @@ export default async function ShopPage({
 
       {products.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-brown/60">No cookies found in this category yet.</p>
+          <p className="text-brown/75">No cookies found in this category yet.</p>
         </div>
       ) : (
-        <div className="product-grid">
-          {products.map(product => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <section aria-labelledby="shop-grid-heading">
+          <h2 id="shop-grid-heading" className="sr-only">Cookies</h2>
+          <div className="product-grid">
+            {products.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Pagination */}
@@ -80,7 +83,7 @@ export default async function ShopPage({
           >
             Previous
           </Link>
-          <span className="text-sm text-brown/60">Page {pagination.page} of {pagination.totalPages}</span>
+          <span className="text-sm text-brown/75">Page {pagination.page} of {pagination.totalPages}</span>
           <Link
             href={`/shop?${new URLSearchParams({ ...(category ? { category } : {}), page: String(page + 1) })}`}
             aria-disabled={!pagination.hasNext}

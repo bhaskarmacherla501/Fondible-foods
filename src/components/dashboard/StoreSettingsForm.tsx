@@ -100,12 +100,12 @@ export function StoreSettingsForm({ settings }: { settings: StoreSettingsData })
           <div>
             <label className="text-sm font-semibold text-brown block mb-1.5">Free Shipping Threshold (₹)</label>
             <input type="number" value={freeShippingThreshold} onChange={e => setFreeShippingThreshold(Number(e.target.value))} className="input-base" />
-            <p className="text-xs text-brown/50 mt-1">Orders at or above this subtotal ship free.</p>
+            <p className="text-xs text-brown/70 mt-1">Orders at or above this subtotal ship free.</p>
           </div>
           <div>
             <label className="text-sm font-semibold text-brown block mb-1.5">Tax Rate (%)</label>
             <input type="number" step="0.01" value={taxRatePercent} onChange={e => setTaxRatePercent(Number(e.target.value))} className="input-base" />
-            <p className="text-xs text-brown/50 mt-1">Set to 0 if GST is already included in product prices.</p>
+            <p className="text-xs text-brown/70 mt-1">Set to 0 if GST is already included in product prices.</p>
           </div>
         </div>
 

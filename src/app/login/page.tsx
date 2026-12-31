@@ -86,18 +86,18 @@ function LoginForm() {
 
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px bg-brown/10 flex-1" />
-            <span className="text-xs text-brown/40 uppercase tracking-wider">Or</span>
+            <span className="text-xs text-brown/65 uppercase tracking-wider">Or</span>
             <div className="h-px bg-brown/10 flex-1" />
           </div>
 
           {/* Mode toggle */}
           <div className="flex gap-2 mb-6 bg-cream rounded-xl p-1">
             <button onClick={() => setMode('email')}
-              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'email' ? 'bg-white text-brown shadow-brand-sm' : 'text-brown/50'}`}>
+              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'email' ? 'bg-white text-brown shadow-brand-sm' : 'text-brown/70'}`}>
               Email
             </button>
             <button onClick={() => setMode('phone')}
-              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'phone' ? 'bg-white text-brown shadow-brand-sm' : 'text-brown/50'}`}>
+              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'phone' ? 'bg-white text-brown shadow-brand-sm' : 'text-brown/70'}`}>
               Phone OTP
             </button>
           </div>
@@ -109,7 +109,7 @@ function LoginForm() {
               <input type="password" required placeholder="Password" value={password}
                 onChange={e => setPassword(e.target.value)} className="input-base" />
               <div className="text-right -mt-2">
-                <Link href="/forgot-password" className="text-xs text-brown/60 hover:text-gold">Forgot password?</Link>
+                <Link href="/forgot-password" className="text-xs text-brown/75 hover:text-gold">Forgot password?</Link>
               </div>
               <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />} Sign In
@@ -130,7 +130,7 @@ function LoginForm() {
                   <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
                     {loading && <Loader2 className="w-4 h-4 animate-spin" />} Verify & Sign In
                   </button>
-                  <button type="button" onClick={() => setOtpSent(false)} className="text-xs text-brown/50 hover:text-gold w-full text-center">
+                  <button type="button" onClick={() => setOtpSent(false)} className="text-xs text-brown/70 hover:text-gold w-full text-center">
                     Change phone number
                   </button>
                 </>
@@ -138,8 +138,8 @@ function LoginForm() {
             </form>
           )}
 
-          <p className="text-center text-sm text-brown/60 mt-6">
-            Don&apos;t have an account? <Link href="/signup" className="text-gold font-semibold hover:underline">Sign Up</Link>
+          <p className="text-center text-sm text-brown/75 mt-6">
+            Don&apos;t have an account? <Link href="/signup" className="text-gold-deep font-semibold hover:underline">Sign Up</Link>
           </p>
         </div>
       </div>

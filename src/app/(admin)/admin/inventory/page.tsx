@@ -18,7 +18,7 @@ export default async function AdminInventoryPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold text-brown">Inventory</h1>
-        <p className="text-sm text-brown/60 mt-1">
+        <p className="text-sm text-brown/75 mt-1">
           {variants.length} variants tracked
           {lowStockCount > 0 && <span className="text-red-600 font-semibold"> · {lowStockCount} low on stock</span>}
         </p>
