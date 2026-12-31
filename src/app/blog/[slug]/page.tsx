@@ -38,14 +38,14 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <article className="page-container py-16 max-w-3xl mx-auto">
-      <Link href="/blog" className="inline-flex items-center gap-1 text-sm text-brown/60 hover:text-gold mb-8">
+      <Link href="/blog" className="inline-flex items-center gap-1 text-sm text-brown/75 hover:text-gold mb-8">
         <ChevronLeft className="w-4 h-4" /> Back to Blog
       </Link>
 
       <div className="text-center mb-10">
         {blog.category && <span className="badge-gold mb-4 inline-block">{blog.category}</span>}
         <h1 className="section-title text-brown mb-4">{blog.title}</h1>
-        <p className="text-sm text-brown/50">
+        <p className="text-sm text-brown/70">
           {blog.authorName && `By ${blog.authorName}`}
           {blog.authorName && blog.publishedAt && ' · '}
           {blog.publishedAt && formatDate(blog.publishedAt)}
@@ -64,7 +64,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
 
       {blog.tags.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-10 pt-8 border-t border-cream-dark">
-          {blog.tags.map(tag => <span key={tag} className="badge bg-cream text-brown/60">{tag}</span>)}
+          {blog.tags.map(tag => <span key={tag} className="badge bg-cream text-brown/75">{tag}</span>)}
         </div>
       )}
     </article>

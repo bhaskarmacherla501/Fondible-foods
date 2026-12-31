@@ -14,14 +14,14 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div>
-      <Link href="/dashboard/orders" className="inline-flex items-center gap-1 text-sm text-brown/60 hover:text-gold mb-6">
+      <Link href="/dashboard/orders" className="inline-flex items-center gap-1 text-sm text-brown/75 hover:text-gold mb-6">
         <ChevronLeft className="w-4 h-4" /> Back to Orders
       </Link>
 
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-display text-2xl font-semibold text-brown">{order.orderNumber}</h1>
-          <p className="text-sm text-brown/50">Placed on {formatDateTime(order.createdAt)}</p>
+          <p className="text-sm text-brown/70">Placed on {formatDateTime(order.createdAt)}</p>
         </div>
         <span className={`badge ${ORDER_STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-800'}`}>
           {ORDER_STATUS_LABELS[order.status] ?? order.status}
@@ -41,7 +41,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-brown">{item.name}</p>
-                    <p className="text-xs text-brown/50">Qty {item.quantity} × {formatPrice(item.price)}</p>
+                    <p className="text-xs text-brown/70">Qty {item.quantity} × {formatPrice(item.price)}</p>
                   </div>
                   <span className="text-sm font-semibold text-brown">{formatPrice(item.total)}</span>
                 </li>
@@ -60,8 +60,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                   </div>
                   <div>
                     <p className="text-sm font-medium text-brown">{ORDER_STATUS_LABELS[t.status] ?? t.status}</p>
-                    {t.note && <p className="text-xs text-brown/50">{t.note}</p>}
-                    <p className="text-xs text-brown/40">{formatDateTime(t.createdAt)}</p>
+                    {t.note && <p className="text-xs text-brown/70">{t.note}</p>}
+                    <p className="text-xs text-brown/65">{formatDateTime(t.createdAt)}</p>
                   </div>
                 </li>
               ))}
@@ -74,8 +74,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           <div className="card-base p-6">
             <h2 className="font-semibold text-brown mb-3">Delivery Address</h2>
             <p className="text-sm text-brown/70">{order.address.name}</p>
-            <p className="text-sm text-brown/60">{order.address.line1}{order.address.line2 ? `, ${order.address.line2}` : ''}, {order.address.city}, {order.address.state} — {order.address.pincode}</p>
-            <p className="text-sm text-brown/50 mt-1">{order.address.phone}</p>
+            <p className="text-sm text-brown/75">{order.address.line1}{order.address.line2 ? `, ${order.address.line2}` : ''}, {order.address.city}, {order.address.state} — {order.address.pincode}</p>
+            <p className="text-sm text-brown/70 mt-1">{order.address.phone}</p>
           </div>
 
           {/* Summary */}
@@ -89,7 +89,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               <div className="flex justify-between text-brown/70"><span>Shipping</span><span>{order.shippingAmount === 0 ? 'FREE' : formatPrice(order.shippingAmount)}</span></div>
               <div className="flex justify-between font-bold text-brown pt-2 border-t border-cream-dark"><span>Total</span><span>{formatPrice(order.total)}</span></div>
             </div>
-            <p className="text-xs text-brown/50 mt-3">Payment Method: {order.paymentMethod}</p>
+            <p className="text-xs text-brown/70 mt-3">Payment Method: {order.paymentMethod}</p>
           </div>
         </div>
       </div>

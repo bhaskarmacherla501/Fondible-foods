@@ -29,12 +29,12 @@ export function NotificationsClient({ notifications }: { notifications: Notifica
       onClick={() => !n.isRead && markRead(n.id)}
     >
       <div className={cn('w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0', n.isRead ? 'bg-cream' : 'bg-gold/15')}>
-        {n.isRead ? <Bell className="w-4 h-4 text-brown/40" /> : <BellRing className="w-4 h-4 text-gold" />}
+        {n.isRead ? <Bell className="w-4 h-4 text-brown/65" /> : <BellRing className="w-4 h-4 text-gold" />}
       </div>
       <div className="flex-1 min-w-0">
         <p className={cn('text-sm', n.isRead ? 'text-brown/70' : 'font-semibold text-brown')}>{n.title}</p>
-        <p className="text-xs text-brown/50 mt-0.5">{n.body}</p>
-        <p className="text-xs text-brown/40 mt-1">{formatDateTime(n.createdAt)}</p>
+        <p className="text-xs text-brown/70 mt-0.5">{n.body}</p>
+        <p className="text-xs text-brown/65 mt-1">{formatDateTime(n.createdAt)}</p>
       </div>
       {!n.isRead && <span className="w-2 h-2 rounded-full bg-gold flex-shrink-0 mt-1.5" />}
     </div>

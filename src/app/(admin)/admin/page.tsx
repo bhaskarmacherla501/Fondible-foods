@@ -42,7 +42,7 @@ export default async function AdminDashboard() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-3xl font-semibold text-brown">Dashboard</h1>
-        <p className="text-sm text-brown/60 mt-1">Welcome back. Here&apos;s what&apos;s happening with Fondible.</p>
+        <p className="text-sm text-brown/75 mt-1">Welcome back. Here&apos;s what&apos;s happening with Fondible.</p>
       </div>
 
       {/* Alerts */}
@@ -76,7 +76,7 @@ export default async function AdminDashboard() {
               )}
             </div>
             <p className="font-display text-2xl font-semibold text-brown mt-2">{card.value}</p>
-            <p className="text-xs text-brown/50">{card.label}</p>
+            <p className="text-xs text-brown/70">{card.label}</p>
           </div>
         ))}
       </div>
@@ -90,7 +90,7 @@ export default async function AdminDashboard() {
               <div key={order.id} className="flex items-center justify-between py-3 border-b border-cream-dark last:border-0">
                 <div>
                   <p className="text-sm font-semibold text-brown">{order.orderNumber}</p>
-                  <p className="text-xs text-brown/50">{order.user.name} · {order.items.length} item(s)</p>
+                  <p className="text-xs text-brown/70">{order.user.name} · {order.items.length} item(s)</p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-bold text-gold">{formatPrice(order.total)}</p>
@@ -113,7 +113,7 @@ export default async function AdminDashboard() {
               <div key={variant.id} className="flex items-center justify-between py-2 border-b border-cream-dark last:border-0">
                 <div>
                   <p className="text-sm font-medium text-brown">{variant.product.name}</p>
-                  <p className="text-xs text-brown/50">{variant.name}</p>
+                  <p className="text-xs text-brown/70">{variant.name}</p>
                 </div>
                 <span className={`text-sm font-bold ${variant.stock <= 3 ? 'text-red-600' : 'text-amber-600'}`}>
                   {variant.stock} left

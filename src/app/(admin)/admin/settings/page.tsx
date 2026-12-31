@@ -12,7 +12,7 @@ export default async function AdminSettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold text-brown">Settings</h1>
-        <p className="text-sm text-brown/60 mt-1">Store-wide contact, shipping, and tax configuration</p>
+        <p className="text-sm text-brown/75 mt-1">Store-wide contact, shipping, and tax configuration</p>
       </div>
       <StoreSettingsForm settings={settings} />
     </div>

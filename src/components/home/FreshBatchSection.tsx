@@ -4,7 +4,7 @@ import { Clock, PackageCheck, Truck } from 'lucide-react'
 const STEPS = [
   { icon: Clock, title: 'Baked to Order', desc: 'Every batch is baked fresh once your order is placed — never sitting on a shelf.' },
   { icon: PackageCheck, title: 'Sealed for Freshness', desc: 'Packed in air-tight pouches within hours of baking.' },
-  { icon: Truck, title: 'Delivered Fast', desc: 'On your doorstep within 2-5 business days depending on your location.' },
+  { icon: Truck, title: 'Delivered Fast', desc: 'On your doorstep in 1–5 days depending on your location.' },
 ]
 
 export function FreshBatchSection() {
@@ -25,7 +25,7 @@ export function FreshBatchSection() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-brown">{s.title}</h3>
-                  <p className="text-sm text-brown/60">{s.desc}</p>
+                  <p className="text-sm text-brown/75">{s.desc}</p>
                 </div>
               </div>
             ))}

@@ -23,11 +23,11 @@ export default async function AdminBlogsPage({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-3xl font-semibold text-brown">Blogs</h1>
-          <p className="text-sm text-brown/60 mt-1">{blogs.length} posts</p>
+          <p className="text-sm text-brown/75 mt-1">{blogs.length} posts</p>
         </div>
         <div className="flex items-center gap-3">
           <form action="/admin/blogs" method="get" className="relative">
-            <Search className="w-4 h-4 text-brown/40 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-brown/65 absolute left-3 top-1/2 -translate-y-1/2" />
             <input type="text" name="search" defaultValue={search} placeholder="Search posts..."
               className="input-base pl-9 py-2 text-sm w-56" />
           </form>
@@ -39,7 +39,7 @@ export default async function AdminBlogsPage({
 
       <div className="card-base overflow-hidden">
         {blogs.length === 0 ? (
-          <p className="text-center text-brown/50 py-12">No posts yet. Create your first one.</p>
+          <p className="text-center text-brown/70 py-12">No posts yet. Create your first one.</p>
         ) : (
           <div className="divide-y divide-cream-dark">
             {blogs.map(blog => (
@@ -47,7 +47,7 @@ export default async function AdminBlogsPage({
                 className="flex items-center justify-between gap-4 p-5 hover:bg-cream/60 transition-colors">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-brown truncate">{blog.title}</p>
-                  <p className="text-xs text-brown/50">
+                  <p className="text-xs text-brown/70">
                     {blog.category ?? 'Uncategorized'} · {blog.publishedAt ? `Published ${formatDate(blog.publishedAt)}` : `Created ${formatDate(blog.createdAt)}`}
                   </p>
                 </div>

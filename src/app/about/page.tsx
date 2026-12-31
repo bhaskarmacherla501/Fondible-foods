@@ -50,7 +50,7 @@ export default function AboutPage() {
           {STANDARD_COLUMNS.map(col => (
             <div key={col.title} className="card-base card-hover p-8">
               <h3 className="font-display text-xl font-semibold text-brown mb-3">{col.title}</h3>
-              <p className="text-sm text-brown/60 leading-relaxed">{col.body}</p>
+              <p className="text-sm text-brown/75 leading-relaxed">{col.body}</p>
             </div>
           ))}
         </div>

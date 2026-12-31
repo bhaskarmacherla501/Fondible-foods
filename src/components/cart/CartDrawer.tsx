@@ -78,7 +78,7 @@ export function CartDrawer() {
                 <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
                   <div className="w-20 h-20 rounded-full bg-cream flex items-center justify-center text-4xl">🍪</div>
                   <h3 className="font-display text-xl font-semibold text-brown">Your cookie box is empty</h3>
-                  <p className="text-sm text-brown/60">Browse our freshly baked whole ingredient cookies and add your favourites</p>
+                  <p className="text-sm text-brown/75">Browse our freshly baked whole ingredient cookies and add your favourites</p>
                   <Link href="/shop" onClick={() => setOpen(false)} className="btn-primary">
                     Shop Now
                   </Link>
@@ -94,7 +94,7 @@ export function CartDrawer() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-brown truncate">{item.name}</p>
-                        <p className="text-xs text-brown/60 mb-2">{packLabel({ name: item.variantName })}</p>
+                        <p className="text-xs text-brown/75 mb-2">{packLabel({ name: item.variantName })}</p>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 bg-white rounded-xl border border-cream-dark">
                             <button onClick={() => updateQty(item.productId, item.variantId, item.quantity - 1)}
@@ -132,7 +132,7 @@ export function CartDrawer() {
                     🎉 You qualify for free shipping!
                   </p>
                 ) : (
-                  <p className="text-xs text-center text-brown/60">
+                  <p className="text-xs text-center text-brown/75">
                     Add {formatPrice(freeShippingThreshold - subtotal)} more for free shipping
                   </p>
                 )}
@@ -162,15 +162,15 @@ export function CartDrawer() {
                   <Link href="/checkout" onClick={() => setOpen(false)} className="btn-primary w-full justify-center text-sm">
                     Proceed to Checkout
                   </Link>
-                  <p className="flex items-center justify-center gap-1.5 text-xs text-brown/50">
+                  <p className="flex items-center justify-center gap-1.5 text-xs text-brown/70">
                     <Lock className="w-3 h-3" /> Secure checkout · Razorpay · UPI · Cards · COD
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <button onClick={clearCart} className="text-center text-xs text-brown/40 hover:text-red-500 transition-colors">
+                  <button onClick={clearCart} className="text-center text-xs text-brown/65 hover:text-red-500 transition-colors">
                     Clear cart
                   </button>
-                  <button onClick={chatWithSupport} className="text-xs text-brown/50 hover:text-gold transition-colors">
+                  <button onClick={chatWithSupport} className="text-xs text-brown/70 hover:text-gold transition-colors">
                     Questions about your order? Chat with us →
                   </button>
                 </div>

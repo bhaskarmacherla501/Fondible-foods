@@ -12,7 +12,7 @@ export default async function AdminCouponsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold text-brown">Coupons</h1>
-        <p className="text-sm text-brown/60 mt-1">{coupons.length} coupons</p>
+        <p className="text-sm text-brown/75 mt-1">{coupons.length} coupons</p>
       </div>
       <CouponsClient
         coupons={coupons.map(c => ({

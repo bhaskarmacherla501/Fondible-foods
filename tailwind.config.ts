@@ -13,7 +13,8 @@ const config: Config = {
         // Fondible Brand Palette
         cream:      { DEFAULT: '#F7F2E8', dark: '#EDE6D6', 2: '#F0E8D6' },
         brown:      { DEFAULT: '#2C1810', mid: '#5C3D2E', light: '#8B6655' },
-        gold:       { DEFAULT: '#C8820A', light: '#E8A830', pale: '#F5DFA0', ultra: '#FBF0CC' },
+        // deep: gold for small text on light backgrounds (passes WCAG AA 4.5:1 on white/cream)
+        gold:       { DEFAULT: '#C8820A', light: '#E8A830', pale: '#F5DFA0', ultra: '#FBF0CC', deep: '#855300' },
         fondible: {
           cream:     '#F7F2E8',
           'cream-dark': '#EDE6D6',

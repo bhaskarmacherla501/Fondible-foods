@@ -194,7 +194,7 @@ export function CheckoutClient({ addresses, razorpayKeyId }: { addresses: Addres
   if (items.length === 0) {
     return (
       <div className="text-center py-16 max-w-md mx-auto">
-        <p className="text-brown/60 mb-6">Your cart is empty — add some cookies before checking out.</p>
+        <p className="text-brown/75 mb-6">Your cart is empty — add some cookies before checking out.</p>
         <Link href="/shop" className="btn-primary">Shop Now</Link>
       </div>
     )
@@ -223,8 +223,8 @@ export function CheckoutClient({ addresses, razorpayKeyId }: { addresses: Addres
                     checked={selectedAddressId === addr.id} onChange={() => setSelectedAddressId(addr.id)} />
                   <div className="text-sm">
                     <p className="font-semibold text-brown">{addr.name} <span className="badge-gold ml-2">{addr.label}</span></p>
-                    <p className="text-brown/60">{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}, {addr.city}, {addr.state} — {addr.pincode}</p>
-                    <p className="text-brown/50">{addr.phone}</p>
+                    <p className="text-brown/75">{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}, {addr.city}, {addr.state} — {addr.pincode}</p>
+                    <p className="text-brown/70">{addr.phone}</p>
                   </div>
                 </label>
               ))}
@@ -255,7 +255,7 @@ export function CheckoutClient({ addresses, razorpayKeyId }: { addresses: Addres
                   onChange={e => setAddressForm(f => ({ ...f, pincode: e.target.value }))} />
               </div>
               {addresses.length > 0 && (
-                <button onClick={() => setAddingNew(false)} className="text-xs text-brown/50 hover:text-gold">
+                <button onClick={() => setAddingNew(false)} className="text-xs text-brown/70 hover:text-gold">
                   Cancel — use a saved address
                 </button>
               )}
@@ -295,7 +295,7 @@ export function CheckoutClient({ addresses, razorpayKeyId }: { addresses: Addres
                 </div>
                 <div className="flex-1 min-w-0 text-sm">
                   <p className="font-medium text-brown truncate">{item.name}</p>
-                  <p className="text-xs text-brown/50">{item.variantName} × {item.quantity}</p>
+                  <p className="text-xs text-brown/70">{item.variantName} × {item.quantity}</p>
                 </div>
                 <span className="text-sm font-semibold text-brown">{formatPrice(item.price * item.quantity)}</span>
               </li>

@@ -31,15 +31,15 @@ export default async function CheckoutSuccessPage({
 
         <div className="card-base p-6 text-left mb-8">
           <div className="flex justify-between text-sm mb-2">
-            <span className="text-brown/60">Order Number</span>
+            <span className="text-brown/75">Order Number</span>
             <span className="font-semibold text-brown">{order.orderNumber}</span>
           </div>
           <div className="flex justify-between text-sm mb-2">
-            <span className="text-brown/60">Total</span>
+            <span className="text-brown/75">Total</span>
             <span className="font-semibold text-brown">{formatPrice(order.total)}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-brown/60">Payment Method</span>
+            <span className="text-brown/75">Payment Method</span>
             <span className="font-semibold text-brown">{order.paymentMethod}</span>
           </div>
         </div>

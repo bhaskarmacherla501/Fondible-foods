@@ -23,16 +23,17 @@ export function BlogPreview({ blogs }: { blogs: BlogPreviewItem[] }) {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {blogs.map(b => (
-            <Link key={b.id} href={`/blog/${b.slug}`} className="card-base card-hover overflow-hidden group">
-              <div className="relative aspect-video bg-cream overflow-hidden">
-                {b.coverImage && (
-                  <Image src={b.coverImage} alt={b.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                )}
-              </div>
-              <div className="p-5">
-                {b.publishedAt && <p className="text-xs text-brown/50 mb-2">{formatDate(b.publishedAt)}</p>}
+            <Link key={b.id} href={`/blog/${b.slug}`} className="card-base card-hover overflow-hidden group flex flex-col">
+              {/* No cover photo: show a text-only card rather than an empty box */}
+              {b.coverImage && (
+                <div className="relative aspect-video bg-cream overflow-hidden">
+                  <Image src={b.coverImage} alt={b.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+              )}
+              <div className="p-5 sm:p-6 flex-1">
+                {b.publishedAt && <p className="text-xs text-brown/70 mb-2">{formatDate(b.publishedAt)}</p>}
                 <h3 className="font-semibold text-brown mb-2">{b.title}</h3>
-                {b.excerpt && <p className="text-sm text-brown/60 line-clamp-2">{b.excerpt}</p>}
+                {b.excerpt && <p className="text-sm text-brown/75 line-clamp-2">{b.excerpt}</p>}
               </div>
             </Link>
           ))}

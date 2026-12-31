@@ -23,7 +23,7 @@ export default async function ShippingPolicyPage() {
       <div className="text-center mb-12">
         <span className="section-label">Delivery</span>
         <h1 className="section-title text-brown mt-2">Shipping Policy</h1>
-        <p className="mt-4 text-sm text-brown/50">Last updated: July 2026</p>
+        <p className="mt-4 text-sm text-brown/70">Last updated: July 2026</p>
       </div>
 
       <div className="space-y-8 text-brown/80 leading-relaxed">
@@ -35,7 +35,7 @@ export default async function ShippingPolicyPage() {
         <section>
           <h2 className="font-display text-xl font-semibold text-brown mb-4">Delivery Timelines & Cost</h2>
           <div className="card-base overflow-hidden">
-            <div className="grid grid-cols-3 bg-cream text-xs font-bold uppercase tracking-wider text-brown/50 px-5 py-3">
+            <div className="grid grid-cols-3 bg-cream text-xs font-bold uppercase tracking-wider text-brown/70 px-5 py-3">
               <span>Area</span><span>Delivery Time</span><span>Shipping Cost</span>
             </div>
             <div className="divide-y divide-cream-dark">

@@ -3,7 +3,7 @@ import { PackageCheck, ShoppingCart, CreditCard, Truck } from 'lucide-react'
 const STEPS = [
   { icon: ShoppingCart, title: 'Pick Your Cookies', desc: 'Browse the shop and choose your favourite flavours.' },
   { icon: CreditCard, title: 'Checkout Securely', desc: 'Pay via UPI, card, or cash on delivery.' },
-  { icon: Truck, title: 'Freshly Baked & Shipped', desc: 'We bake fresh once your order is confirmed and ship within 24 hours. Delivery in 1-5 days depending on your location.' },
+  { icon: Truck, title: 'Freshly Baked & Shipped', desc: 'We bake fresh once your order is confirmed and ship within 24 hours. Delivery in 1–5 days depending on your location.' },
   { icon: PackageCheck, title: 'Track & Enjoy', desc: 'Get real-time order updates via email and WhatsApp notifications. Track your order anytime from your dashboard.' },
 ]
 
@@ -24,7 +24,7 @@ export function HowToOrder() {
               <s.icon className="w-6 h-6 text-gold" />
             </div>
             <h3 className="font-semibold text-brown mb-2">{s.title}</h3>
-            <p className="text-sm text-brown/60">{s.desc}</p>
+            <p className="text-sm text-brown/75">{s.desc}</p>
           </div>
         ))}
       </div>

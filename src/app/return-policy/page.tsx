@@ -12,7 +12,7 @@ export default function ReturnPolicyPage() {
       <div className="text-center mb-12">
         <span className="section-label">Returns & Refunds</span>
         <h1 className="section-title text-brown mt-2">Return Policy</h1>
-        <p className="mt-4 text-sm text-brown/50">Last updated: July 2026</p>
+        <p className="mt-4 text-sm text-brown/70">Last updated: July 2026</p>
       </div>
 
       <div className="space-y-8 text-brown/80 leading-relaxed">

@@ -79,7 +79,7 @@ export default async function AdminAnalyticsPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-3xl font-semibold text-brown">Analytics</h1>
-        <p className="text-sm text-brown/60 mt-1">Last {DAYS} days</p>
+        <p className="text-sm text-brown/75 mt-1">Last {DAYS} days</p>
       </div>
 
       {/* Stat tiles */}
@@ -87,17 +87,17 @@ export default async function AdminAnalyticsPage() {
         <div className="stat-card">
           <TrendingUp className="w-5 h-5 text-gold" />
           <p className="font-display text-2xl font-semibold text-brown mt-2">{formatPrice(totalRevenue)}</p>
-          <p className="text-xs text-brown/50">Total Revenue</p>
+          <p className="text-xs text-brown/70">Total Revenue</p>
         </div>
         <div className="stat-card">
           <Package className="w-5 h-5 text-gold" />
           <p className="font-display text-2xl font-semibold text-brown mt-2">{formatPrice(Math.round(avgOrderValue))}</p>
-          <p className="text-xs text-brown/50">Avg Order Value</p>
+          <p className="text-xs text-brown/70">Avg Order Value</p>
         </div>
         <div className="stat-card">
           <Users className="w-5 h-5 text-gold" />
           <p className="font-display text-2xl font-semibold text-brown mt-2">{newCustomers}</p>
-          <p className="text-xs text-brown/50">New Customers</p>
+          <p className="text-xs text-brown/70">New Customers</p>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ export default async function AdminAnalyticsPage() {
         <div className="card-base p-6">
           <h2 className="font-semibold text-brown mb-5">Orders by Status</h2>
           {statusBreakdown.length === 0 ? (
-            <p className="text-sm text-brown/50 py-8 text-center">No orders in this period yet.</p>
+            <p className="text-sm text-brown/70 py-8 text-center">No orders in this period yet.</p>
           ) : (
             <div className="space-y-3">
               {statusBreakdown.map(s => (

@@ -21,14 +21,14 @@ export function WhySection() {
         <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-gold/20">
           <div className="grid grid-cols-3 bg-brown-mid text-gold-pale text-xs uppercase tracking-widest font-bold">
             <div className="p-4">Aspect</div>
-            <div className="p-4 text-gold">Fondible</div>
+            <div className="p-4 text-gold-light">Fondible</div>
             <div className="p-4">Regular Cookies</div>
           </div>
           {ROWS.map((row, i) => (
             <div key={row.label} className={`grid grid-cols-3 text-sm ${i % 2 ? 'bg-white/5' : ''}`}>
               <div className="p-4 font-medium">{row.label}</div>
               <div className="p-4 flex items-center gap-2 text-gold-pale"><Check className="w-4 h-4 text-gold flex-shrink-0" /> {row.fondible}</div>
-              <div className="p-4 flex items-center gap-2 text-cream/50"><X className="w-4 h-4 flex-shrink-0" /> {row.regular}</div>
+              <div className="p-4 flex items-center gap-2 text-cream/60"><X className="w-4 h-4 flex-shrink-0" /> {row.regular}</div>
             </div>
           ))}
         </div>

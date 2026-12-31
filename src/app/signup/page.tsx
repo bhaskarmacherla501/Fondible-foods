@@ -60,7 +60,7 @@ function SignupForm() {
 
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px bg-brown/10 flex-1" />
-            <span className="text-xs text-brown/40 uppercase tracking-wider">Or</span>
+            <span className="text-xs text-brown/65 uppercase tracking-wider">Or</span>
             <div className="h-px bg-brown/10 flex-1" />
           </div>
 
@@ -76,8 +76,8 @@ function SignupForm() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-brown/60 mt-6">
-            Already have an account? <Link href="/login" className="text-gold font-semibold hover:underline">Sign In</Link>
+          <p className="text-center text-sm text-brown/75 mt-6">
+            Already have an account? <Link href="/login" className="text-gold-deep font-semibold hover:underline">Sign In</Link>
           </p>
         </div>
       </div>

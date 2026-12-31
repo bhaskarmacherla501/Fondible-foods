@@ -12,7 +12,7 @@ export default async function AdminSeoPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold text-brown">SEO</h1>
-        <p className="text-sm text-brown/60 mt-1">Site-wide search & social sharing defaults</p>
+        <p className="text-sm text-brown/75 mt-1">Site-wide search & social sharing defaults</p>
       </div>
       <SeoSettingsForm settings={settings} />
     </div>

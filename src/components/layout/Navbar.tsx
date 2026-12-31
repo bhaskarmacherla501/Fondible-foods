@@ -32,17 +32,18 @@ export function Navbar() {
 
   return (
     <>
-      {/* Topbar */}
-      <div className="fixed top-0 inset-x-0 z-50 bg-brown text-gold-pale h-9 flex items-center justify-center gap-4 text-2xs font-medium tracking-widest uppercase">
-        <span>Real Butter · Whole Wheat · Jaggery Only</span>
-        <span className="w-1 h-1 rounded-full bg-gold inline-block" />
+      <header>
+      {/* Topbar: one short line on phones, the full set from tablet up */}
+      <div className="fixed top-0 inset-x-0 z-50 bg-brown text-gold-pale h-9 flex items-center justify-center gap-4 text-2xs font-medium tracking-widest uppercase whitespace-nowrap overflow-hidden">
+        <span className="hidden md:inline">Real Butter · Whole Wheat · Jaggery Only</span>
+        <span className="hidden md:inline-block w-1 h-1 rounded-full bg-gold" aria-hidden="true" />
         <span>Baked Fresh Daily</span>
-        <span className="w-1 h-1 rounded-full bg-gold inline-block" />
+        <span className="w-1 h-1 rounded-full bg-gold inline-block" aria-hidden="true" />
         <span>Pan-India Delivery</span>
       </div>
 
       {/* Main Nav */}
-      <nav className={cn(
+      <nav aria-label="Main" className={cn(
         'fixed top-9 inset-x-0 z-40 transition-all duration-300',
         scrolled ? 'bg-cream/95 backdrop-blur-md shadow-brand-md' : 'bg-cream/90 backdrop-blur-sm'
       )}>
@@ -89,10 +90,10 @@ export function Navbar() {
                   <div className="w-7 h-7 rounded-full bg-brown/10 flex items-center justify-center overflow-hidden">
                     {session.user.image
                       ? <Image src={session.user.image} alt="" width={28} height={28} className="rounded-full" />
-                      : <User className="w-4 h-4 text-brown/60" />
+                      : <User className="w-4 h-4 text-brown/75" />
                     }
                   </div>
-                  <ChevronDown className={cn('w-3 h-3 text-brown/60 transition-transform', profileOpen && 'rotate-180')} />
+                  <ChevronDown className={cn('w-3 h-3 text-brown/75 transition-transform', profileOpen && 'rotate-180')} />
                 </button>
                 <AnimatePresence>
                   {profileOpen && (
@@ -104,7 +105,7 @@ export function Navbar() {
                     >
                       <div className="px-4 py-3 border-b border-cream-dark">
                         <p className="text-sm font-semibold text-brown truncate">{session.user.name}</p>
-                        <p className="text-xs text-brown/50 truncate">{session.user.email}</p>
+                        <p className="text-xs text-brown/70 truncate">{session.user.email}</p>
                       </div>
                       <div className="p-2">
                         {[
@@ -142,15 +143,15 @@ export function Navbar() {
               </Link>
             )}
 
-            {/* Shop Now */}
+            {/* Shop Now (brand gold, so it doesn't read as a WhatsApp button) */}
             <Link href="/shop"
-              className="hidden md:inline-flex btn-wa py-2 px-4 text-xs">
+              className="hidden md:inline-flex items-center gap-2 bg-gold text-brown font-bold rounded-full py-2 px-4 text-xs transition-colors hover:bg-gold-light">
               <ShoppingBag className="w-4 h-4" />
               Shop Now
             </Link>
 
             {/* Mobile menu toggle */}
-            <button onClick={() => setMobileOpen(o => !o)} className="lg:hidden p-2 rounded-xl hover:bg-gold/10 transition-colors" aria-label="Menu">
+            <button onClick={() => setMobileOpen(o => !o)} className="lg:hidden p-2.5 rounded-xl hover:bg-gold/10 transition-colors" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
               {mobileOpen ? <X className="w-5 h-5 text-brown" /> : <Menu className="w-5 h-5 text-brown" />}
             </button>
           </div>
@@ -182,6 +183,8 @@ export function Navbar() {
           )}
         </AnimatePresence>
       </nav>
+
+      </header>
 
       {/* Spacer */}
       <div className="h-[100px]" />

@@ -64,7 +64,7 @@ export function SeoSettingsForm({ settings }: { settings: SeoSettingsData }) {
           <div>
             <label className="text-sm font-semibold text-brown block mb-1.5">Title Template</label>
             <input value={titleTemplate} onChange={e => setTitleTemplate(e.target.value)} className="input-base" placeholder="%s | Fondible" />
-            <p className="text-xs text-brown/50 mt-1">Use <code>%s</code> for the page-specific title, e.g. product or blog names.</p>
+            <p className="text-xs text-brown/70 mt-1">Use <code>%s</code> for the page-specific title, e.g. product or blog names.</p>
           </div>
           <div>
             <label className="text-sm font-semibold text-brown block mb-1.5">Meta Description</label>
