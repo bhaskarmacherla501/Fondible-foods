@@ -54,9 +54,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['Cormorant Garamond', 'serif'],
-        body:    ['DM Sans', 'sans-serif'],
-        sans:    ['DM Sans', 'sans-serif'],
+        // var(--font-*) are the bundled fonts from src/app/layout.tsx (next/font).
+        display: ['var(--font-display)', 'Cormorant Garamond', 'serif'],
+        body:    ['var(--font-body)', 'DM Sans', 'sans-serif'],
+        sans:    ['var(--font-body)', 'DM Sans', 'sans-serif'],
       },
       fontSize: {
         '2xs': ['0.625rem', { lineHeight: '1rem' }],
