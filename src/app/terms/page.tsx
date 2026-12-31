@@ -18,7 +18,7 @@ export default function TermsPage() {
       <div className="space-y-8 text-brown/80 leading-relaxed">
         <section>
           <h2 className="font-display text-xl font-semibold text-brown mb-3">1. About Us</h2>
-          <p>Fondible Foods is a proprietorship business operated by A Hemavati, registered in Hyderabad, Telangana, India (GSTIN: 36BICPH8750D1ZE). References to &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;Fondible&rdquo; throughout these terms refer to this business.</p>
+          <p>Fondible Foods is a proprietorship business operated by A Hemavati, registered in Hyderabad, Telangana, India (GSTIN: 36BICPH8750D1ZE; FSSAI Reg. No. 23626029003021). References to &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;Fondible&rdquo; throughout these terms refer to this business.</p>
         </section>
 
         <section>
