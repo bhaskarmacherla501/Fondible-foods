@@ -7,7 +7,7 @@ import { ProductService } from '@/services/product.service'
 import { ProductActions } from '@/components/shop/ProductActions'
 import { ProductCard } from '@/components/shop/ProductCard'
 import { formatDate } from '@/lib/utils'
-import { SITE_URL } from '@/lib/site'
+import { SITE_URL, FSSAI_NUMBER } from '@/lib/site'
 import { storefrontCache } from '@/lib/cache'
 import { getStoreSettings } from '@/lib/settings'
 
@@ -194,6 +194,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               {product.allergens.map(a => <span key={a} className="badge-red">Contains {a}</span>)}
             </div>
             {product.storageInfo && <p className="text-xs text-brown/70 mt-4">{product.storageInfo}</p>}
+            <p className="text-xs text-brown/70 mt-2">FSSAI Reg. No. {FSSAI_NUMBER}</p>
           </div>
         )}
       </div>

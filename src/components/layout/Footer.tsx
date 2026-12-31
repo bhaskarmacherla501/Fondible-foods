@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Instagram, Facebook } from 'lucide-react'
 import { getStoreSettings } from '@/lib/settings'
+import { FSSAI_NUMBER } from '@/lib/site'
 
 const FOOTER_LINKS = {
   cookies:  [
@@ -98,7 +99,10 @@ export async function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-cream/8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-cream/60">© {new Date().getFullYear()} Fondible · Made with ❤️ in India</p>
+          <div className="text-xs text-cream/60 text-center sm:text-left space-y-1">
+            <p>© {new Date().getFullYear()} Fondible · Made with ❤️ in India</p>
+            <p>FSSAI Reg. No. {FSSAI_NUMBER}</p>
+          </div>
           <div className="flex items-center gap-3">
             {['Made Fresh Daily', 'Real Butter', 'Whole Wheat & Real Grains'].map(b => (
               <span key={b} className="text-2xs font-semibold tracking-wider uppercase text-cream/60 bg-cream/5 border border-cream/15 rounded-full px-2.5 py-1">
